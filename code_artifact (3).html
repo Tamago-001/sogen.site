@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>草原のプラットフォーマー 公式サイト</title>
+  <meta name="description" content="朝の青空から夕焼けの丘まで駆け抜ける、王道で爽快な横スクロールアクションゲーム「草原のプラットフォーマー」公式サイト。みんなのリアルタイム記録に挑戦しよう！">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: M PLUS Rounded 1c & DotGothic16 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"M PLUS Rounded 1c"', 'sans-serif'],
+            pixel: ['"DotGothic16"', '"M PLUS Rounded 1c"', 'sans-serif'],
+          },
+          boxShadow: {
+            'btn-orange': '0 6px 0 #c15800, 0 12px 24px rgba(193, 88, 0, 0.25)',
+            'btn-green': '0 6px 0 #1e5b24, 0 12px 24px rgba(30, 91, 36, 0.25)',
+            'card-soft': '0 14px 36px rgba(24, 64, 42, 0.10)',
+            'card-pop': '0 18px 44px rgba(24, 64, 42, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: #f4fbf3;
+      color: #1f3b22;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(-18px); }
+      50% { transform: translateX(18px); }
+      100% { transform: translateX(-18px); }
+    }
+
+    @keyframes modalPop {
+      0% { transform: scale(0.92) translateY(10px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes recordFlash {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); }
+      40% { transform: scale(1.03); box-shadow: 0 0 0 14px rgba(251, 191, 36, 0); }
+      100% { transform: scale(1); box-shadow: 0 18px 44px rgba(24, 64, 42, 0.16); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-cloud-a { animation: driftCloud 12s ease-in-out infinite; }
+    .animate-cloud-b { animation: driftCloud 16s ease-in-out infinite reverse; }
+    .animate-modal-pop { animation: modalPop 0.25s cubic-bezier(0.22, 1.3, 0.36, 1) forwards; }
+    .animate-record-flash { animation: recordFlash 0.9s ease-out; }
+
+    .game-title-stroke {
+      text-shadow:
+        0 4px 0 #2d6a2e,
+        0 7px 0 #1e4620,
+        0 14px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    .btn-press:active {
+      transform: translateY(4px);
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 90;
+      animation: confettiFall 2.4s linear forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
+
+  <!-- ========== HEADER / NAVBAR ========== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b-2 border-emerald-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- ロゴ -->
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-b from-emerald-400 to-green-600 border-2 border-white shadow-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="20" r="8" fill="#FFE0B2"/>
+            <ellipse cx="16" cy="13" rx="10" ry="5" fill="#66BB6A"/>
+            <ellipse cx="11" cy="9" rx="5" ry="2.6" transform="rotate(-24 11 9)" fill="#2E7D32"/>
+            <circle cx="19" cy="19.5" r="1.5" fill="#212121"/>
+          </svg>
+        </span>
+        <div class="min-w-0 leading-tight">
+          <span class="block font-black text-emerald-900 text-sm sm:text-base truncate">草原のプラットフォーマー</span>
+          <span class="block text-[10px] font-bold text-emerald-600 font-pixel tracking-wider">OFFICIAL SITE</span>
+        </div>
+      </a>
+
+      <!-- ナビリンク -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-extrabold text-emerald-800">
+        <a href="#top" class="hover:text-amber-600 transition-colors">トップ</a>
+        <a href="#records" class="hover:text-amber-600 transition-colors">世界記録</a>
+        <a href="#howto" class="hover:text-amber-600 transition-colors">あそびかた</a>
+      </nav>
+
+      <!-- ゲームであそぶボタン -->
+      <a href="https://tamago-001.github.io/sogen/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="shrink-0 inline-flex items-center gap-1.5 bg-gradient-to-b from-amber-400 to-orange-500 hover:brightness-105 text-white font-black text-xs sm:text-sm px-4 py-2 rounded-full border-2 border-amber-100 shadow-md active:translate-y-0.5 transition">
+        <span>ゲームであそぶ</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ========== HERO SECTION ========== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#49b2ec] via-[#8fd4ff] to-[#dff6ff] pt-12 sm:pt-16 pb-24 sm:pb-32">
+      <!-- 太陽と雲 -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute right-[8%] top-8 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-amber-100/90 shadow-[0_0_70px_rgba(255,235,130,0.85)]"></div>
+        <svg class="absolute top-12 left-[6%] w-32 sm:w-44 text-white/90 animate-cloud-a" viewBox="0 0 180 70" fill="currentColor">
+          <circle cx="48" cy="44" r="24"/><circle cx="80" cy="28" r="28"/><circle cx="116" cy="36" r="24"/><rect x="44" y="42" width="76" height="26" rx="13"/>
+        </svg>
+        <svg class="absolute top-28 right-[18%] w-28 sm:w-40 text-white/80 animate-cloud-b" viewBox="0 0 180 70" fill="currentColor">
+          <circle cx="52" cy="46" r="20"/><circle cx="82" cy="32" r="24"/><circle cx="112" cy="42" r="20"/><rect x="48" y="44" width="68" height="22" rx="11"/>
+        </svg>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <!-- 左：タイトル & CTA -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur px-4 py-1.5 rounded-full border-2 border-white shadow-sm text-emerald-800 text-xs sm:text-sm font-extrabold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>無料・登録不要でブラウザからすぐ遊べる！</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white game-title-stroke tracking-wide leading-tight">
+            草原の<br class="sm:hidden">プラットフォーマー
+          </h1>
+
+          <p class="text-base sm:text-lg font-bold text-sky-950/90 bg-white/65 backdrop-blur-sm inline-block px-5 py-3 rounded-2xl border border-white/80 shadow-sm leading-relaxed max-w-xl">
+            青空とみどりの丘を駆け抜ける、王道で爽快な横スクロールアクション！<br>
+            コインを集めて、みんなのリアルタイム記録に挑戦しよう！
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="https://tamago-001.github.io/sogen/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-b from-[#ffba3b] to-[#f58216] hover:brightness-105 text-white font-black text-lg sm:text-xl px-8 py-4 rounded-full border-[3px] border-amber-100 shadow-btn-orange btn-press transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+              <span>ゲームをプレイする</span>
+            </a>
+
+            <button type="button"
+                    data-open-record-modal
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-emerald-500 to-green-700 hover:brightness-105 text-white font-black text-base sm:text-lg px-7 py-4 rounded-full border-[3px] border-emerald-100 shadow-btn-green btn-press transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
+              </svg>
+              <span>記録を打つ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右：レトロ草原イラスト -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-md rounded-3xl bg-white/30 backdrop-blur-sm border-4 border-white/80 shadow-card-pop p-3 sm:p-4 animate-float">
+            <svg viewBox="0 0 420 280" class="w-full h-auto rounded-2xl overflow-hidden bg-gradient-to-b from-[#56b4e9] to-[#c4edff]" role="img" aria-label="草原のプラットフォーマーのイラスト">
+              <path d="M-20 220 L80 120 L190 220 Z" fill="#7cb8a2"/>
+              <path d="M120 220 L250 96 L380 220 Z" fill="#68a892"/>
+              <circle cx="95" cy="250" r="130" fill="#64bd69"/>
+              <circle cx="330" cy="260" r="145" fill="#52af58"/>
+
+              <g fill="#c29563">
+                <rect x="42" y="196" width="8" height="24" rx="2"/>
+                <rect x="68" y="196" width="8" height="24" rx="2"/>
+                <rect x="38" y="201" width="42" height="5" rx="2"/>
+                <rect x="38" y="210" width="42" height="5" rx="2"/>
+              </g>
+
+              <rect x="310" y="168" width="16" height="52" fill="#795548"/>
+              <circle cx="318" cy="156" r="28" fill="#388e3c"/>
+              <circle cx="298" cy="168" r="20" fill="#388e3c"/>
+              <circle cx="338" cy="168" r="20" fill="#388e3c"/>
+              <circle cx="312" cy="148" r="14" fill="#66bb6a"/>
+
+              <rect x="192" y="114" width="38" height="38" rx="7" fill="#ffca28" stroke="#d68500" stroke-width="3"/>
+              <text x="211" y="142" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff" font-family="DotGothic16, M PLUS Rounded 1c, sans-serif">?</text>
+
+              <g transform="translate(152 104)">
+                <ellipse cx="0" cy="0" rx="10" ry="11" fill="#ffca28" stroke="#d68500" stroke-width="2.5"/>
+                <rect x="-2" y="-5" width="4" height="10" rx="1" fill="#fff8c4"/>
+              </g>
+              <g transform="translate(264 114)">
+                <ellipse cx="0" cy="0" rx="10" ry="11" fill="#ffca28" stroke="#d68500" stroke-width="2.5"/>
+                <rect x="-2" y="-5" width="4" height="10" rx="1" fill="#fff8c4"/>
+              </g>
+
+              <rect x="368" y="106" width="7" height="114" rx="3" fill="#ffd54f"/>
+              <circle cx="371.5" cy="106" r="7" fill="#fff176"/>
+              <path d="M375 110 L408 122 L375 135 Z" fill="#ff3d00"/>
+
+              <g transform="translate(268 220)">
+                <path d="M-16 0 A16 14 0 0 1 16 0 Z" fill="#26c6da"/>
+                <circle cx="-5" cy="-7" r="3" fill="#fff"/><circle cx="5" cy="-7" r="3" fill="#fff"/>
+                <circle cx="-5" cy="-7" r="1.4" fill="#222"/><circle cx="5" cy="-7" r="1.4" fill="#222"/>
+              </g>
+
+              <g transform="translate(116 184) rotate(-8)">
+                <path d="M-6 -18 Q-24 -18 -34 -10 L-29 -2 Q-18 -10 -4 -11 Z" fill="#ff3d00"/>
+                <rect x="-10" y="-8" width="8" height="12" rx="3" fill="#4e342e" transform="rotate(20 -6 -2)"/>
+                <rect x="3" y="-6" width="8" height="12" rx="3" fill="#4e342e" transform="rotate(-18 7 0)"/>
+                <rect x="-12" y="-26" width="24" height="20" rx="7" fill="#43a047"/>
+                <circle cx="0" cy="-34" r="13.5" fill="#ffe0b2"/>
+                <ellipse cx="0" cy="-43" rx="15" ry="7" fill="#66bb6a"/>
+                <ellipse cx="-7" cy="-48" rx="7" ry="3.5" transform="rotate(-28 -7 -48)" fill="#2e7d32"/>
+                <ellipse cx="6" cy="-34" rx="2.5" ry="3.4" fill="#212121"/>
+                <circle cx="6.8" cy="-35.3" r="1" fill="#fff"/>
+                <circle cx="9.5" cy="-29.5" r="2.8" fill="rgba(255,112,67,0.45)"/>
+              </g>
+
+              <rect x="0" y="220" width="420" height="60" fill="#9c6b43"/>
+              <rect x="0" y="246" width="420" height="34" fill="#855835"/>
+              <rect x="0" y="220" width="420" height="14" fill="#55b848"/>
+              <rect x="0" y="220" width="420" height="6" fill="#73d65e"/>
+              <rect x="0" y="232" width="420" height="3" fill="#3f9634"/>
+              <circle cx="56" cy="216" r="4" fill="#fff"/><circle cx="56" cy="216" r="1.5" fill="#ffb300"/>
+              <circle cx="176" cy="216" r="4" fill="#ff80ab"/><circle cx="176" cy="216" r="1.5" fill="#ffb300"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下部草原ボーダー -->
+      <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" class="w-full h-12 sm:h-16" preserveAspectRatio="none">
+          <path d="M0,40 C240,88 480,0 720,42 C960,84 1200,8 1440,42 L1440,80 L0,80 Z" fill="#55b848"/>
+          <path d="M0,56 C240,94 480,18 720,56 C960,94 1200,26 1440,56 L1440,80 L0,80 Z" fill="#f4fbf3"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== REAL-TIME WORLD RECORDS SECTION ========== -->
+    <section id="records" class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center space-y-3 mb-8">
+        <!-- リアルタイム接続ステータスバッジ -->
+        <div id="sync-badge" class="inline-flex items-center gap-2 bg-amber-50 text-amber-800 border border-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-sm transition-colors">
+          <span id="sync-dot-wrap" class="relative flex h-2.5 w-2.5">
+            <span id="sync-dot-ping" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="sync-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+          </span>
+          <span id="sync-label">接続中...</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-black text-emerald-950 tracking-tight">
+          みんなの世界記録
+        </h2>
+        <p class="text-sm sm:text-base font-bold text-emerald-700">
+          別のスマホやパソコンから登録された最速タイム・コイン最高記録も即座に反映されます！
+        </p>
+      </div>
+
+      <!-- 正直な心で掲載してください バナー -->
+      <div class="mb-8 rounded-3xl bg-amber-50 border-2 border-amber-300 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
+        <span class="w-11 h-11 rounded-2xl bg-amber-400 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <div>
+          <p class="font-black text-amber-900 text-base sm:text-lg">正直な心で掲載してください。</p>
+          <p class="font-bold text-amber-800/90 text-xs sm:text-sm">
+            掲載する記録はあなた自身が実際に達成したスコアのみを入力してください。みんなの誠実な記録で楽しく競い合いましょう！
+          </p>
+        </div>
+      </div>
+
+      <!-- 世界記録 2大カード -->
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8 mb-8">
+        <!-- 最速タイム -->
+        <div id="card-best-time" class="relative overflow-hidden rounded-3xl bg-white border-[3px] border-sky-200 shadow-card-pop p-6 sm:p-8 flex flex-col justify-between gap-5 transition">
+          <div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-sky-100/70 pointer-events-none"></div>
+          <div class="relative flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center shadow-md">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/>
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sky-600 font-pixel">FASTEST TIME</p>
+                <h3 class="text-xl font-black text-slate-900">最速タイム</h3>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-black">👑 TOP 1</span>
+          </div>
+
+          <div class="relative py-4 text-center rounded-2xl bg-gradient-to-b from-sky-50 to-blue-50/70 border-2 border-sky-100">
+            <p id="best-time-value" class="text-4xl sm:text-5xl font-black text-blue-700 tracking-tight font-pixel">1分23秒</p>
+            <p class="mt-2 text-sm font-extrabold text-slate-600">
+              達成者：<span id="best-time-holder" class="text-blue-900">公式記録</span>
+            </p>
+          </div>
+          <p id="best-time-meta" class="text-xs font-bold text-slate-500 text-right">初期公式記録：1分23秒</p>
+        </div>
+
+        <!-- コイン最高記録 -->
+        <div id="card-best-coins" class="relative overflow-hidden rounded-3xl bg-white border-[3px] border-amber-200 shadow-card-pop p-6 sm:p-8 flex flex-col justify-between gap-5 transition">
+          <div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-amber-100/80 pointer-events-none"></div>
+          <div class="relative flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 text-white flex items-center justify-center shadow-md">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8"/><path d="M12 8v8"/><path d="M9.5 10h5"/><path d="M9.5 14h5"/>
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-600 font-pixel">MAX COINS</p>
+                <h3 class="text-xl font-black text-slate-900">コイン最高記録</h3>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">🪙 TOP 1</span>
+          </div>
+
+          <div class="relative py-4 text-center rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50/70 border-2 border-amber-100">
+            <p id="best-coins-value" class="text-4xl sm:text-5xl font-black text-amber-600 tracking-tight font-pixel">125枚</p>
+            <p class="mt-2 text-sm font-extrabold text-slate-600">
+              達成者：<span id="best-coins-holder" class="text-amber-900">公式記録</span>
+            </p>
+          </div>
+          <p id="best-coins-meta" class="text-xs font-bold text-slate-500 text-right">初期公式記録：125枚</p>
+        </div>
+      </div>
+
+      <!-- 記録を打つボタン -->
+      <div class="text-center mb-12">
+        <button type="button"
+                data-open-record-modal
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-b from-[#ffba3b] to-[#f58216] hover:brightness-105 text-white font-black text-lg sm:text-xl px-10 py-4 rounded-full border-[3px] border-amber-100 shadow-btn-orange btn-press transition">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+          <span>記録を打つ</span>
+        </button>
+        <p class="mt-3 text-xs sm:text-sm font-bold text-emerald-800/80">
+          ※「更新する」を押すと、正直なお約束（利用規約）の確認画面が開きます。
+        </p>
+      </div>
+
+      <!-- ランキング＆最新ログ -->
+      <div class="rounded-3xl bg-white border-2 border-emerald-200 shadow-card-soft overflow-hidden">
+        <div class="p-4 sm:p-6 bg-emerald-50/80 border-b-2 border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3 flex-wrap">
+            <h3 class="text-lg sm:text-xl font-black text-emerald-950 flex items-center gap-2">
+              <span>🏆</span>
+              <span>ランキング＆最新登録ログ</span>
+            </h3>
+            <span id="record-count-pill" class="px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-xs font-black">
+              全1件
+            </span>
+          </div>
+
+          <div class="inline-flex rounded-full bg-white p-1 border border-emerald-200 shadow-inner self-start sm:self-auto">
+            <button type="button" data-tab="time" class="tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-emerald-600 text-white transition">
+              タイム順
+            </button>
+            <button type="button" data-tab="coins" class="tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-black text-emerald-800 hover:bg-emerald-50 transition">
+              コイン順
+            </button>
+            <button type="button" data-tab="recent" class="tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-black text-emerald-800 hover:bg-emerald-50 transition">
+              新着順
+            </button>
+          </div>
+        </div>
+
+        <div id="leaderboard-list" class="divide-y divide-emerald-100">
+          <!-- JSで安全に描画 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HOW TO PLAY SECTION ========== -->
+    <section id="howto" class="py-14 sm:py-20 bg-gradient-to-b from-[#e8f8e5] to-[#f4fbf3] border-y-2 border-emerald-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        <div class="text-center space-y-2">
+          <span class="text-xs sm:text-sm font-bold text-emerald-600 tracking-widest uppercase font-pixel">HOW TO PLAY</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-emerald-950">あそびかた</h2>
+          <p class="text-sm sm:text-base font-bold text-slate-600">シンプルな操作で、だれでも気軽にゴールを目指せます！</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="rounded-3xl bg-white border-2 border-emerald-100 shadow-card-soft p-6 text-center space-y-3 hover:-translate-y-1 transition-transform">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl font-black">⇄</div>
+            <h3 class="text-lg font-black text-emerald-950">1. 左右に移動</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
+              矢印キー（または A・D）で草原を元気よく走ろう！スマホは画面左下のボタンで操作できます。
+            </p>
+          </article>
+
+          <article class="rounded-3xl bg-white border-2 border-emerald-100 shadow-card-soft p-6 text-center space-y-3 hover:-translate-y-1 transition-transform">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-black">↑</div>
+            <h3 class="text-lg font-black text-emerald-950">2. ジャンプ</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
+              ↑ / W / Space キーでジャンプ！敵を上から踏んだり、動く足場やバネキノコを使いこなそう。
+            </p>
+          </article>
+
+          <article class="rounded-3xl bg-white border-2 border-emerald-100 shadow-card-soft p-6 text-center space-y-3 hover:-translate-y-1 transition-transform">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-black">🪙</div>
+            <h3 class="text-lg font-black text-emerald-950">3. コインを集める</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
+              ステージのあちこちや「？」ブロックにコインがいっぱい！125枚超えを目指そう。
+            </p>
+          </article>
+
+          <article class="rounded-3xl bg-white border-2 border-emerald-100 shadow-card-soft p-6 text-center space-y-3 hover:-translate-y-1 transition-transform">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-2xl font-black">🚩</div>
+            <h3 class="text-lg font-black text-emerald-950">4. ゴールへ！</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
+              夕焼けに染まる草原のゴールフラッグを目指せ！クリアしたら正直な記録を投稿してね。
+            </p>
+          </article>
+        </div>
+
+        <div class="text-center pt-2">
+          <a href="https://tamago-001.github.io/sogen/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-b from-[#ffba3b] to-[#f58216] hover:brightness-105 text-white font-black text-lg px-9 py-4 rounded-full border-[3px] border-amber-100 shadow-btn-orange btn-press transition">
+            <span>草原のプラットフォーマーを遊ぶ</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-emerald-950 text-emerald-100 py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="space-y-1">
+        <p class="font-black text-white text-lg">草原のプラットフォーマー 公式サイト</p>
+        <p class="text-xs font-bold text-emerald-300/80">© 草原のプラットフォーマー</p>
+        <p id="user-id-display" class="text-[11px] font-medium text-emerald-400/75 break-all"></p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="btn-view-terms" class="text-xs font-bold text-emerald-200 hover:text-white underline underline-offset-4 px-2 py-1">
+          利用規約を見る
+        </button>
+        <a href="https://tamago-001.github.io/sogen/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-black px-5 py-2.5 rounded-full transition">
+          <span>https://tamago-001.github.io/sogen/</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== MODAL 1: 記録を打つ（入力フォーム） ========== -->
+  <div id="record-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="record-modal-title">
+    <div class="w-full max-w-lg rounded-3xl bg-white border-[4px] border-amber-400 shadow-2xl overflow-hidden animate-modal-pop max-h-[92vh] overflow-y-auto">
+      <div class="bg-gradient-to-r from-emerald-500 to-green-600 px-6 py-4 flex items-center justify-between">
+        <h3 id="record-modal-title" class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+          <span>📝</span>
+          <span>記録を打つ</span>
+        </h3>
+        <button type="button" id="btn-close-record" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center transition" aria-label="閉じる">✕</button>
+      </div>
+
+      <form id="record-form" class="p-5 sm:p-6 space-y-5" novalidate>
+        <div class="rounded-2xl bg-amber-50 border-2 border-amber-300 px-4 py-3 text-amber-900 text-xs sm:text-sm font-extrabold leading-relaxed">
+          🌟 <strong>正直な心で掲載してください。</strong><br>
+          タイムのみ・コインのみ・両方まとめてのどれでも登録できます。
+        </div>
+
+        <!-- プレイヤー名（必須） -->
+        <div class="space-y-1.5">
+          <label for="input-name" class="block text-sm font-black text-emerald-950">
+            プレイヤー名 <span class="text-rose-600 text-xs font-black">※必須（1〜16文字）</span>
+          </label>
+          <input id="input-name" type="text" maxlength="16" required placeholder="例：草原のランナー"
+                 class="w-full rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-100 px-4 py-3 font-bold text-slate-900 placeholder:text-slate-400 transition">
+        </div>
+
+        <!-- クリアタイム（任意） -->
+        <div class="rounded-2xl bg-sky-50/70 border-2 border-sky-100 p-4 space-y-2.5">
+          <p class="text-sm font-black text-sky-900 flex items-center gap-1.5">
+            <span>⏱</span>
+            <span>クリアタイム</span>
+            <span class="text-xs font-bold text-sky-700/80">（任意／10秒以上）</span>
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="input-min" class="block text-xs font-extrabold text-sky-800 mb-1">分（0〜59）</label>
+              <input id="input-min" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="例：1"
+                     class="w-full rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-100 px-3 py-2.5 font-black text-slate-900 bg-white">
+            </div>
+            <div>
+              <label for="input-sec" class="block text-xs font-extrabold text-sky-800 mb-1">秒（0〜59）</label>
+              <input id="input-sec" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="例：20"
+                     class="w-full rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-100 px-3 py-2.5 font-black text-slate-900 bg-white">
+            </div>
+          </div>
+        </div>
+
+        <!-- コイン枚数（任意） -->
+        <div class="rounded-2xl bg-amber-50/70 border-2 border-amber-100 p-4 space-y-2">
+          <label for="input-coins" class="block text-sm font-black text-amber-900 flex items-center gap-1.5">
+            <span>🪙</span>
+            <span>コイン枚数</span>
+            <span class="text-xs font-bold text-amber-700/80">（任意／0〜500枚）</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <input id="input-coins" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="例：130"
+                   class="flex-1 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none focus:ring-4 focus:ring-amber-100 px-3 py-2.5 font-black text-slate-900 bg-white">
+            <span class="font-black text-amber-800">枚</span>
+          </div>
+        </div>
+
+        <p id="form-error" class="hidden rounded-xl bg-red-50 border-2 border-red-200 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-red-700"></p>
+
+        <div class="flex flex-col-reverse sm:flex-row gap-3 pt-1">
+          <button type="button" id="btn-cancel-record"
+                  class="flex-1 rounded-full border-2 border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-3 px-5 transition">
+            キャンセル
+          </button>
+          <button type="submit" id="btn-trigger-update"
+                  class="flex-1 rounded-full border-[3px] border-amber-100 bg-gradient-to-b from-[#ffba3b] to-[#f58216] hover:brightness-105 text-white font-black py-3 px-6 shadow-md active:translate-y-0.5 transition">
+            更新する
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL 2: 利用規約（正直なお約束） ========== -->
+  <div id="terms-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="w-full max-w-lg rounded-3xl bg-white border-[4px] border-emerald-500 shadow-2xl overflow-hidden animate-modal-pop max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 flex items-center justify-between shrink-0">
+        <h3 id="terms-modal-title" class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+          <span>📜</span>
+          <span>利用規約（正直なお約束）</span>
+        </h3>
+        <button type="button" id="btn-close-terms" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center transition" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
+        <!-- 送信内容のプレビュー -->
+        <div id="terms-preview-box" class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 space-y-1.5 text-sm">
+          <p class="font-black text-sky-900">更新する記録の確認</p>
+          <p class="font-bold text-slate-700">プレイヤー名：<span id="preview-name" class="text-slate-950 font-black"></span></p>
+          <p class="font-bold text-slate-700">クリアタイム：<span id="preview-time" class="text-blue-700 font-black"></span></p>
+          <p class="font-bold text-slate-700">獲得コイン数：<span id="preview-coins" class="text-amber-600 font-black"></span></p>
+        </div>
+
+        <!-- 規約本文 -->
+        <div class="rounded-2xl bg-emerald-50/70 border-2 border-emerald-100 p-4 space-y-3 text-xs sm:text-sm font-bold text-slate-700 leading-relaxed max-h-56 overflow-y-auto">
+          <div>
+            <p class="font-black text-emerald-900">第1条（正直な記録のみを掲載すること）</p>
+            <p>自分の実力で実際に到達したタイム・コイン枚数のみを<strong>正直に</strong>入力してください。</p>
+          </div>
+          <div>
+            <p class="font-black text-emerald-900">第2条（虚偽や改ざんの禁止）</p>
+            <p>うその記録の投稿、数値の改ざん、不正ツールやバグの悪用は禁止します。</p>
+          </div>
+          <div>
+            <p class="font-black text-emerald-900">第3条（いたずら・不適切な名前の禁止）</p>
+            <p>他の人が見て不快になるプレイヤー名、個人情報、いたずら目的の投稿はお控えください。</p>
+          </div>
+          <div>
+            <p class="font-black text-emerald-900">第4条（リアルタイム公開について）</p>
+            <p>同意して更新された記録は、リアルタイムで全利用者の画面に公開・共有されます。</p>
+          </div>
+        </div>
+
+        <!-- 同意チェック -->
+        <label id="terms-agree-wrap" class="flex items-start gap-3 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 cursor-pointer hover:bg-amber-100/70 transition">
+          <input id="terms-agree-checkbox" type="checkbox" class="mt-0.5 w-5 h-5 accent-emerald-600 rounded shrink-0 cursor-pointer">
+          <span class="text-xs sm:text-sm font-black text-amber-950 leading-snug">
+            利用規約に同意し、正直な心で記録を更新します
+          </span>
+        </label>
+
+        <p id="terms-error" class="hidden rounded-xl bg-red-50 border-2 border-red-200 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-red-700"></p>
+
+        <div id="terms-submit-actions" class="flex flex-col-reverse sm:flex-row gap-3 pt-1">
+          <button type="button" id="btn-back-to-form"
+                  class="flex-1 rounded-full border-2 border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-3 px-5 transition">
+            戻って直す
+          </button>
+          <button type="button" id="btn-agree-and-submit" disabled
+                  class="flex-1 rounded-full border-[3px] border-emerald-100 bg-gradient-to-b from-emerald-500 to-green-700 disabled:from-slate-300 disabled:to-slate-400 disabled:border-slate-200 disabled:cursor-not-allowed hover:brightness-105 text-white font-black py-3 px-6 shadow-md transition">
+            同意して更新する
+          </button>
+        </div>
+
+        <div id="terms-readonly-actions" class="hidden pt-1">
+          <button type="button" id="btn-close-terms-readonly"
+                  class="w-full rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-6 transition">
+            閉じる
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] px-6 py-3 rounded-full bg-emerald-950/95 text-white border-2 border-amber-400 shadow-2xl font-extrabold text-sm text-center max-w-[92vw] opacity-0 pointer-events-none translate-y-4 transition-all duration-300"></div>
+
+  <!-- ========== FIREBASE v11 REAL-TIME SYNC ========== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      limit,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =====================================================================
+       ★ GitHub Pages 本番公開用の手動設定ブロック ★
+       Firebase Console → プロジェクト設定 → マイアプリ から取得した値を
+       以下の空欄に貼り付けると、別端末間でリアルタイム同期が有効になります。
+    ===================================================================== */
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+    const USE_AUTH_FOR_MANUAL = true;
+
+    /* =====================================================================
+       初期公式記録（Firestore に重複登録しないメモリ上の基準レコード）
+    ===================================================================== */
+    const BASELINE_RECORD = {
+      id: "official-baseline",
+      name: "公式記録",
+      timeSec: 83,  // 1分23秒
+      coins: 125,   // 125枚
+      isBaseline: true,
+      createdAtMs: 0
+    };
+
+    const LOCAL_STORAGE_KEY = "sogen_official_demo_records_v1";
+    const COOLDOWN_KEY = "sogen_official_last_submit_ms";
+    const COOLDOWN_MS = 15000; // 連投防止クールダウン 15秒
+    const SIMPLE_NG_WORDS = ["死ね", "殺す", "しね", "ころす", "ばか", "アホ", "ゴミ", "クソ", "fuck", "shit"];
+
+    const state = {
+      mode: "connecting", // 'firestore-canvas' | 'firestore-manual' | 'local' | 'error'
+      records: [],
+      seenDocIds: new Set(),
+      initialSnapshotDone: false,
+      activeTab: "time",
+      pendingSubmission: null,
+      isSubmitting: false,
+      lastBestTime: BASELINE_RECORD.timeSec,
+      lastBestCoins: BASELINE_RECORD.coins,
+      db: null,
+      user: null,
+      recordsColRef: null,
+      unsubscribe: null
+    };
+
+    /* -------------------------------------------------------
+       DOM参照
+    ------------------------------------------------------- */
+    const syncBadge = document.getElementById("sync-badge");
+    const syncDot = document.getElementById("sync-dot");
+    const syncDotPing = document.getElementById("sync-dot-ping");
+    const syncLabel = document.getElementById("sync-label");
+
+    const cardBestTime = document.getElementById("card-best-time");
+    const elBestTimeVal = document.getElementById("best-time-value");
+    const elBestTimeHolder = document.getElementById("best-time-holder");
+    const elBestTimeMeta = document.getElementById("best-time-meta");
+
+    const cardBestCoins = document.getElementById("card-best-coins");
+    const elBestCoinsVal = document.getElementById("best-coins-value");
+    const elBestCoinsHolder = document.getElementById("best-coins-holder");
+    const elBestCoinsMeta = document.getElementById("best-coins-meta");
+
+    const elRecordCountPill = document.getElementById("record-count-pill");
+    const elLeaderboard = document.getElementById("leaderboard-list");
+    const elUserIdDisplay = document.getElementById("user-id-display");
+    const elToast = document.getElementById("toast");
+
+    const recordModal = document.getElementById("record-modal");
+    const recordForm = document.getElementById("record-form");
+    const inputName = document.getElementById("input-name");
+    const inputMin = document.getElementById("input-min");
+    const inputSec = document.getElementById("input-sec");
+    const inputCoins = document.getElementById("input-coins");
+    const formError = document.getElementById("form-error");
+
+    const termsModal = document.getElementById("terms-modal");
+    const termsPreviewBox = document.getElementById("terms-preview-box");
+    const previewName = document.getElementById("preview-name");
+    const previewTime = document.getElementById("preview-time");
+    const previewCoins = document.getElementById("preview-coins");
+    const termsAgreeWrap = document.getElementById("terms-agree-wrap");
+    const termsAgreeCheckbox = document.getElementById("terms-agree-checkbox");
+    const termsError = document.getElementById("terms-error");
+    const termsSubmitActions = document.getElementById("terms-submit-actions");
+    const termsReadonlyActions = document.getElementById("terms-readonly-actions");
+    const btnAgreeAndSubmit = document.getElementById("btn-agree-and-submit");
+
+    /* -------------------------------------------------------
+       UIヘルパー
+    ------------------------------------------------------- */
+    function setSyncStatus(kind, text) {
+      if (kind === "live") {
+        syncBadge.className = "inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-sm transition-colors";
+        syncDot.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500";
+        syncDotPing.classList.remove("hidden");
+        syncDotPing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75";
+      } else if (kind === "connecting") {
+        syncBadge.className = "inline-flex items-center gap-2 bg-amber-50 text-amber-800 border border-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-sm transition-colors";
+        syncDot.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500";
+        syncDotPing.classList.add("hidden");
+      } else if (kind === "error") {
+        syncBadge.className = "inline-flex items-center gap-2 bg-rose-50 text-rose-800 border border-rose-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-sm transition-colors";
+        syncDot.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500";
+        syncDotPing.classList.add("hidden");
+      } else {
+        // local fallback
+        syncBadge.className = "inline-flex items-center gap-2 bg-slate-100 text-slate-700 border border-slate-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-sm transition-colors";
+        syncDot.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-slate-500";
+        syncDotPing.classList.add("hidden");
+      }
+      syncLabel.textContent = text;
+    }
+
+    function formatTime(sec) {
+      if (typeof sec !== "number" || !Number.isFinite(sec) || sec <= 0) return "—";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}分${String(s).padStart(2, "0")}秒`;
+    }
+
+    function formatTimestamp(ms) {
+      if (!ms || ms <= 0) return "公式初期記録";
+      const diffSec = Math.floor((Date.now() - ms) / 1000);
+      if (diffSec < 60) return "たった今";
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}分前`;
+      const d = new Date(ms);
+      const mon = d.getMonth() + 1;
+      const day = d.getDate();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${mon}/${day} ${hh}:${mm}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      elToast.textContent = msg;
+      elToast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] px-6 py-3 rounded-full shadow-2xl font-extrabold text-sm text-center max-w-[92vw] transition-all duration-300 border-2 ${
+        isError
+          ? "bg-rose-700 text-white border-rose-200"
+          : "bg-emerald-950/95 text-white border-amber-400"
+      }`;
+      elToast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        elToast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+      }, 3800);
+    }
+
+    function flashCard(el) {
+      el.classList.remove("animate-record-flash");
+      void el.offsetWidth; // reflow
+      el.classList.add("animate-record-flash");
+    }
+
+    function launchConfetti() {
+      const colors = ["#ff5252", "#ffd740", "#40c4ff", "#69f0ae", "#ff80ab", "#ffffff"];
+      for (let i = 0; i < 48; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.4}s`;
+        piece.style.animationDuration = `${1.9 + Math.random() * 1.1}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3400);
+      }
+    }
+
+    /* -------------------------------------------------------
+       ローカルフォールバック保存（Firebase未設定時用）
+    ------------------------------------------------------- */
+    function loadLocalRecords() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalRecords(items) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items.slice(0, 200)));
+      } catch {
+        // ストレージ上限やプライベートモードでもクラッシュさせない
+      }
+    }
+
+    /* -------------------------------------------------------
+       ランキング計算・安全描画（textContentのみ使用）
+    ------------------------------------------------------- */
+    function getMergedRecords() {
+      const hasOfficialDoc = state.records.some((r) => r.id === BASELINE_RECORD.id);
+      return hasOfficialDoc ? [...state.records] : [BASELINE_RECORD, ...state.records];
+    }
+
+    function renderAll(animateChanges = false) {
+      const all = getMergedRecords();
+      elRecordCountPill.textContent = `全${all.length}件`;
+
+      const timeCandidates = all
+        .filter((r) => typeof r.timeSec === "number" && r.timeSec > 0)
+        .sort((a, b) => (a.timeSec !== b.timeSec ? a.timeSec - b.timeSec : (a.createdAtMs || 0) - (b.createdAtMs || 0)));
+
+      const coinCandidates = all
+        .filter((r) => typeof r.coins === "number" && r.coins >= 0)
+        .sort((a, b) => (b.coins !== a.coins ? b.coins - a.coins : (a.createdAtMs || 0) - (b.createdAtMs || 0)));
+
+      const bestTime = timeCandidates[0] || BASELINE_RECORD;
+      const bestCoins = coinCandidates[0] || BASELINE_RECORD;
+
+      elBestTimeVal.textContent = formatTime(bestTime.timeSec);
+      elBestTimeHolder.textContent = bestTime.name;
+      elBestTimeMeta.textContent = bestTime.isBaseline
+        ? "初期公式記録：1分23秒"
+        : `更新：${formatTimestamp(bestTime.createdAtMs)}`;
+
+      elBestCoinsVal.textContent = `${bestCoins.coins}枚`;
+      elBestCoinsHolder.textContent = bestCoins.name;
+      elBestCoinsMeta.textContent = bestCoins.isBaseline
+        ? "初期公式記録：125枚"
+        : `更新：${formatTimestamp(bestCoins.createdAtMs)}`;
+
+      if (animateChanges) {
+        let brokeRecord = false;
+        if (bestTime.timeSec < state.lastBestTime) {
+          flashCard(cardBestTime);
+          brokeRecord = true;
+        }
+        if (bestCoins.coins > state.lastBestCoins) {
+          flashCard(cardBestCoins);
+          brokeRecord = true;
+        }
+        if (brokeRecord) launchConfetti();
+      }
+      state.lastBestTime = bestTime.timeSec;
+      state.lastBestCoins = bestCoins.coins;
+
+      renderLeaderboard(timeCandidates, coinCandidates, all);
+    }
+
+    function renderLeaderboard(timeCandidates, coinCandidates, all) {
+      elLeaderboard.innerHTML = "";
+      let list = [];
+      if (state.activeTab === "time") {
+        list = timeCandidates.slice(0, 30);
+      } else if (state.activeTab === "coins") {
+        list = coinCandidates.slice(0, 30);
+      } else {
+        list = [...all].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0)).slice(0, 30);
+      }
+
+      if (list.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "p-8 text-center font-bold text-slate-500 text-sm";
+        empty.textContent = "まだ記録がありません。最初の記録を打ってみましょう！";
+        elLeaderboard.appendChild(empty);
+        return;
+      }
+
+      list.forEach((rec, idx) => {
+        const row = document.createElement("div");
+        row.className = "px-4 sm:px-6 py-4 flex items-center justify-between gap-3 hover:bg-emerald-50/50 transition-colors";
+
+        const left = document.createElement("div");
+        left.className = "flex items-center gap-3 min-w-0";
+
+        const badge = document.createElement("span");
+        let badgeStyle = "bg-emerald-100 text-emerald-800";
+        let badgeText = `${idx + 1}`;
+        if (state.activeTab !== "recent") {
+          if (idx === 0) { badgeStyle = "bg-amber-400 text-white shadow-sm"; badgeText = "🥇"; }
+          else if (idx === 1) { badgeStyle = "bg-slate-300 text-slate-800"; badgeText = "🥈"; }
+          else if (idx === 2) { badgeStyle = "bg-orange-300 text-orange-950"; badgeText = "🥉"; }
+        } else {
+          badgeStyle = rec.isBaseline ? "bg-emerald-100 text-emerald-700" : "bg-sky-100 text-sky-700";
+          badgeText = rec.isBaseline ? "★" : "NEW";
+        }
+        badge.className = `w-9 h-9 rounded-full shrink-0 flex items-center justify-center font-black text-xs ${badgeStyle}`;
+        badge.textContent = badgeText;
+
+        const info = document.createElement("div");
+        info.className = "min-w-0";
+
+        const nameEl = document.createElement("p");
+        nameEl.className = "font-black text-slate-900 text-sm sm:text-base truncate";
+        nameEl.textContent = rec.name;
+
+        const timeMeta = document.createElement("p");
+        timeMeta.className = "text-[11px] sm:text-xs font-bold text-slate-500";
+        timeMeta.textContent = rec.isBaseline ? "初期公式記録（基準）" : formatTimestamp(rec.createdAtMs);
+
+        info.appendChild(nameEl);
+        info.appendChild(timeMeta);
+        left.appendChild(badge);
+        left.appendChild(info);
+
+        const right = document.createElement("div");
+        right.className = "flex flex-wrap items-center justify-end gap-2 shrink-0";
+
+        if (typeof rec.timeSec === "number" && rec.timeSec > 0) {
+          const pill = document.createElement("span");
+          pill.className = "px-3 py-1 rounded-full bg-sky-100 text-blue-800 font-black text-xs sm:text-sm font-pixel";
+          pill.textContent = `⏱ ${formatTime(rec.timeSec)}`;
+          right.appendChild(pill);
+        }
+
+        if (typeof rec.coins === "number" && rec.coins >= 0) {
+          const pill = document.createElement("span");
+          pill.className = "px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-xs sm:text-sm font-pixel";
+          pill.textContent = `🪙 ${rec.coins}枚`;
+          right.appendChild(pill);
+        }
+
+        row.appendChild(left);
+        row.appendChild(right);
+        elLeaderboard.appendChild(row);
+      });
+    }
+
+    /* -------------------------------------------------------
+       デュアル環境 Firebase 初期化
+    ------------------------------------------------------- */
+    async function initRealtimeBackend() {
+      setSyncStatus("connecting", "接続中...");
+
+      const hasCanvasConfig = typeof __firebase_config !== "undefined" && Boolean(__firebase_config);
+      const hasManualConfig = Boolean(MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.projectId);
+
+      // 環境1 & 環境2 に該当しない場合は localStorage デモモードへ
+      if (!hasCanvasConfig && !hasManualConfig) {
+        state.mode = "local";
+        state.records = loadLocalRecords();
+        setSyncStatus("local", "ローカル表示（同期未設定）");
+        renderAll(false);
+        return;
+      }
+
+      try {
+        const firebaseConfig = hasCanvasConfig ? JSON.parse(__firebase_config) : MANUAL_FIREBASE_CONFIG;
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        if (hasCanvasConfig) {
+          state.mode = "firestore-canvas";
+          const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+          // Canvas環境は認証を先に完了させる
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            state.user = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            state.user = cred.user;
+          }
+          if (!state.user) {
+            throw new Error("匿名認証に失敗しました");
+          }
+          elUserIdDisplay.textContent = `ID: ${state.user.uid}`;
+          state.recordsColRef = collection(db, "artifacts", appId, "public", "data", "records");
+        } else {
+          state.mode = "firestore-manual";
+          if (USE_AUTH_FOR_MANUAL) {
+            try {
+              const cred = await signInAnonymously(auth);
+              state.user = cred.user;
+              elUserIdDisplay.textContent = `ID: ${state.user.uid}`;
+            } catch (authErr) {
+              if (authErr?.code === "auth/operation-not-allowed") {
+                console.warn(
+                  "[草原のプラットフォーマー] Firebase Console で Anonymous（匿名）認証がオフになっています。" +
+                  "Firestore ルールが許可している場合はそのまま読み書きを継続します。"
+                );
+              } else {
+                console.warn("[草原のプラットフォーマー] 手動認証スキップ:", authErr);
+              }
+            }
+          }
+          state.recordsColRef = collection(db, "records");
+        }
+
+        // リアルタイム購読（最新200件）
+        const q = query(state.recordsColRef, orderBy("createdAt", "desc"), limit(200));
+        state.unsubscribe = onSnapshot(
+          q,
+          (snapshot) => {
+            const items = [];
+            let newlyAddedByOther = null;
+
+            snapshot.forEach((docSnap) => {
+              const d = docSnap.data() || {};
+              const createdAtMs = d.createdAt && typeof d.createdAt.toMillis === "function"
+                ? d.createdAt.toMillis()
+                : (typeof d.createdAtMs === "number" ? d.createdAtMs : Date.now());
+
+              const nameStr = typeof d.name === "string" && d.name.trim()
+                ? d.name.trim().slice(0, 16)
+                : (typeof d.playerName === "string" && d.playerName.trim() ? d.playerName.trim().slice(0, 16) : "名無しの冒険者");
+
+              const record = {
+                id: docSnap.id,
+                name: nameStr,
+                timeSec: typeof d.timeSec === "number" && d.timeSec > 0 ? d.timeSec : null,
+                coins: typeof d.coins === "number" && d.coins >= 0 ? d.coins : null,
+                uid: typeof d.uid === "string" ? d.uid : null,
+                isBaseline: false,
+                createdAtMs
+              };
+              items.push(record);
+
+              if (state.initialSnapshotDone && !state.seenDocIds.has(docSnap.id)) {
+                newlyAddedByOther = record;
+              }
+              state.seenDocIds.add(docSnap.id);
+            });
+
+            state.records = items;
+            setSyncStatus("live", "リアルタイム同期中");
+            renderAll(state.initialSnapshotDone);
+
+            if (state.initialSnapshotDone && newlyAddedByOther) {
+              const isSelf = state.user && newlyAddedByOther.uid === state.user.uid;
+              if (!isSelf) {
+                showToast(`${newlyAddedByOther.name}さんが新しい記録を投稿しました！`);
+              }
+            }
+            state.initialSnapshotDone = true;
+          },
+          (err) => {
+            console.error("[Firestore onSnapshot エラー]", err);
+            setSyncStatus("error", "同期エラー（再接続中）");
+          }
+        );
+      } catch (err) {
+        console.error("[Firebase 初期化エラー]", err);
+        setSyncStatus("error", "同期エラー（再接続中）");
+        state.records = loadLocalRecords();
+        renderAll(false);
+      }
+    }
+
+    /* -------------------------------------------------------
+       モーダル制御 & バリデーション
+    ------------------------------------------------------- */
+    function openRecordModal() {
+      formError.classList.add("hidden");
+      recordModal.classList.remove("hidden");
+      recordModal.classList.add("flex");
+      setTimeout(() => inputName.focus(), 50);
+    }
+
+    function closeRecordModal() {
+      recordModal.classList.add("hidden");
+      recordModal.classList.remove("flex");
+    }
+
+    function openTermsModal(readOnly = false) {
+      termsError.classList.add("hidden");
+      termsAgreeCheckbox.checked = false;
+      btnAgreeAndSubmit.disabled = true;
+
+      if (readOnly) {
+        termsPreviewBox.classList.add("hidden");
+        termsAgreeWrap.classList.add("hidden");
+        termsSubmitActions.classList.add("hidden");
+        termsReadonlyActions.classList.remove("hidden");
+      } else {
+        const sub = state.pendingSubmission;
+        previewName.textContent = sub.name;
+        previewTime.textContent = sub.timeSec !== null ? formatTime(sub.timeSec) : "更新しない";
+        previewCoins.textContent = sub.coins !== null ? `${sub.coins}枚` : "更新しない";
+
+        termsPreviewBox.classList.remove("hidden");
+        termsAgreeWrap.classList.remove("hidden");
+        termsSubmitActions.classList.remove("hidden");
+        termsReadonlyActions.classList.add("hidden");
+      }
+
+      termsModal.classList.remove("hidden");
+      termsModal.classList.add("flex");
+    }
+
+    function closeTermsModal() {
+      termsModal.classList.add("hidden");
+      termsModal.classList.remove("flex");
+    }
+
+    document.querySelectorAll("[data-open-record-modal]").forEach((btn) => {
+      btn.addEventListener("click", openRecordModal);
+    });
+    document.getElementById("btn-close-record").addEventListener("click", closeRecordModal);
+    document.getElementById("btn-cancel-record").addEventListener("click", closeRecordModal);
+    document.getElementById("btn-view-terms").addEventListener("click", () => openTermsModal(true));
+    document.getElementById("btn-close-terms").addEventListener("click", closeTermsModal);
+    document.getElementById("btn-close-terms-readonly").addEventListener("click", closeTermsModal);
+    document.getElementById("btn-back-to-form").addEventListener("click", closeTermsModal);
+
+    recordModal.addEventListener("click", (e) => {
+      if (e.target === recordModal) closeRecordModal();
+    });
+    termsModal.addEventListener("click", (e) => {
+      if (e.target === termsModal) closeTermsModal();
+    });
+
+    termsAgreeCheckbox.addEventListener("change", () => {
+      btnAgreeAndSubmit.disabled = !termsAgreeCheckbox.checked;
+    });
+
+    // フォーム「更新する」→ 検証後に利用規約モーダルへ遷移
+    recordForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formError.classList.add("hidden");
+
+      // クールダウン確認（15秒）
+      try {
+        const lastMs = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+        const waitSec = Math.ceil((COOLDOWN_MS - (Date.now() - lastMs)) / 1000);
+        if (lastMs > 0 && waitSec > 0) {
+          formError.textContent = `連続投稿を制限しています。あと${waitSec}秒ほど待ってからお試しください。`;
+          formError.classList.remove("hidden");
+          return;
+        }
+      } catch {
+        // localStorage無効時はスキップ
+      }
+
+      const name = inputName.value.trim();
+      if (name.length < 1 || name.length > 16) {
+        formError.textContent = "プレイヤー名を1〜16文字で入力してください。";
+        formError.classList.remove("hidden");
+        return;
+      }
+
+      const lowerName = name.toLowerCase();
+      if (SIMPLE_NG_WORDS.some((w) => lowerName.includes(w.toLowerCase()))) {
+        formError.textContent = "他の人が見て気持ちのよいプレイヤー名を入力してください。";
+        formError.classList.remove("hidden");
+        return;
+      }
+
+      const minRaw = inputMin.value.trim();
+      const secRaw = inputSec.value.trim();
+      const coinsRaw = inputCoins.value.trim();
+
+      let timeSec = null;
+      if (minRaw !== "" || secRaw !== "") {
+        const m = minRaw === "" ? 0 : Number(minRaw);
+        const s = secRaw === "" ? 0 : Number(secRaw);
+        if (!Number.isInteger(m) || !Number.isInteger(s) || m < 0 || m > 59 || s < 0 || s > 59) {
+          formError.textContent = "クリアタイムは「分（0〜59）」「秒（0〜59）」の整数で入力してください。";
+          formError.classList.remove("hidden");
+          return;
+        }
+        const total = m * 60 + s;
+        if (total < 10) {
+          formError.textContent = "10秒未満のタイムは登録できません。正直な心でもう一度確認してください。";
+          formError.classList.remove("hidden");
+          return;
+        }
+        timeSec = total;
+      }
+
+      let coins = null;
+      if (coinsRaw !== "") {
+        const c = Number(coinsRaw);
+        if (!Number.isInteger(c) || c < 0 || c > 500) {
+          formError.textContent = "コイン枚数は0〜500の整数で正直に入力してください。";
+          formError.classList.remove("hidden");
+          return;
+        }
+        coins = c;
+      }
+
+      if (timeSec === null && coins === null) {
+        formError.textContent = "クリアタイムまたはコイン枚数のどちらか一方以上を入力してください。";
+        formError.classList.remove("hidden");
+        return;
+      }
+
+      state.pendingSubmission = { name, timeSec, coins };
+      openTermsModal(false);
+    });
+
+    // 利用規約「同意して更新する」→ Firestore書き込み
+    btnAgreeAndSubmit.addEventListener("click", async () => {
+      if (state.isSubmitting || !state.pendingSubmission || !termsAgreeCheckbox.checked) return;
+
+      state.isSubmitting = true;
+      termsError.classList.add("hidden");
+      btnAgreeAndSubmit.disabled = true;
+      btnAgreeAndSubmit.textContent = "更新中...";
+
+      const sub = state.pendingSubmission;
+      const isNewTimeRecord = sub.timeSec !== null && sub.timeSec < state.lastBestTime;
+      const isNewCoinRecord = sub.coins !== null && sub.coins > state.lastBestCoins;
+
+      try {
+        if ((state.mode === "firestore-canvas" || state.mode === "firestore-manual") && state.recordsColRef) {
+          const payload = {
+            name: sub.name,
+            timeSec: sub.timeSec,
+            coins: sub.coins,
+            createdAt: serverTimestamp(),
+            createdAtMs: Date.now()
+          };
+          if (state.user && state.user.uid) {
+            payload.uid = state.user.uid;
+          }
+          await addDoc(state.recordsColRef, payload);
+        } else {
+          // localStorage フォールバックモード
+          const newRec = {
+            id: `local-${Date.now()}`,
+            name: sub.name,
+            timeSec: sub.timeSec,
+            coins: sub.coins,
+            isBaseline: false,
+            createdAtMs: Date.now()
+          };
+          state.records.unshift(newRec);
+          saveLocalRecords(state.records);
+          renderAll(true);
+        }
+
+        try {
+          localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+        } catch {
+          // ignore
+        }
+
+        recordForm.reset();
+        state.pendingSubmission = null;
+        closeTermsModal();
+        closeRecordModal();
+
+        if (isNewTimeRecord || isNewCoinRecord) {
+          launchConfetti();
+          showToast("🎉 新記録おめでとうございます！リアルタイムで更新されました！");
+        } else {
+          showToast("正直な記録の更新ありがとうございます！反映されました！");
+        }
+      } catch (err) {
+        console.error("[記録送信エラー]", err);
+        let msg = "記録の保存に失敗しました。通信環境をご確認のうえ再度お試しください。";
+        if (err?.code === "permission-denied") {
+          msg = "書き込み権限がありません。Firebase Firestore のセキュリティルールを確認してください。";
+        }
+        termsError.textContent = msg;
+        termsError.classList.remove("hidden");
+      } finally {
+        state.isSubmitting = false;
+        btnAgreeAndSubmit.textContent = "同意して更新する";
+        btnAgreeAndSubmit.disabled = !termsAgreeCheckbox.checked;
+      }
+    });
+
+    // タブ切り替え
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b === btn;
+          b.className = `tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-black transition ${
+            active
+              ? "bg-emerald-600 text-white"
+              : "text-emerald-800 hover:bg-emerald-50"
+          }`;
+        });
+        renderAll(false);
+      });
+    });
+
+    // 初期描画＆バックエンド接続開始
+    renderAll(false);
+    initRealtimeBackend();
+  </script>
+</body>
+</html>
