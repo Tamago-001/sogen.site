@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>草原のプラットフォーマー 公式サイト</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: M PLUS Rounded 1c & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"M PLUS Rounded 1c"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'btn-orange': '0 6px 0 #c15800, 0 12px 24px rgba(193, 88, 0, 0.25)',
+            'btn-green': '0 6px 0 #1e5b24, 0 12px 24px rgba(30, 91, 36, 0.25)',
+            'card-soft': '0 14px 36px rgba(24, 64, 42, 0.10)',
+            'card-pop': '0 18px 44px rgba(24, 64, 42, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* カスタムフォントおよび軽微なアニメーション定義 */
+    body {
+      font-family: 'M PLUS Rounded 1c', 'Inter', sans-serif;
+      background-color: #f4fbf3;
+      color: #1f3b22;
+      overflow-x: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(-18px); }
+      50% { transform: translateX(18px); }
+      100% { transform: translateX(-18px); }
+    }
+
+    @keyframes modalPop {
+      0% { transform: scale(0.92) translateY(10px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-cloud-a { animation: driftCloud 12s ease-in-out infinite; }
+    .animate-cloud-b { animation: driftCloud 16s ease-in-out infinite reverse; }
+    .animate-modal-pop { animation: modalPop 0.25s cubic-bezier(0.22, 1.3, 0.36, 1) forwards; }
+
+    .game-title-stroke {
+      text-shadow:
+        0 4px 0 #2d6a2e,
+        0 7px 0 #1e4620,
+        0 14px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    .btn-press:active {
+      transform: translateY(4px);
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 90;
+      animation: confettiFall 2.4s linear forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
+
+  <!-- ========== HEADER / NAVBAR ========== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b-2 border-emerald-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- ロゴ -->
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-b from-emerald-400 to-green-600 border-2 border-white shadow-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <!-- リーフキャップのアイコン (inline SVG) -->
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="20" r="8" fill="#FFE0B2"/>
+            <ellipse cx="16" cy="13" rx="10" ry="5" fill="#66BB6A"/>
+            <ellipse cx="11" cy="9" rx="5" ry="2.6" transform="rotate(-24 11 9)" fill="#2E7D32"/>
+            <circle cx="19" cy="19.5" r="1.5" fill="#212121"/>
+          </svg>
+        </span>
+        <div class="min-w-0 leading-tight">
+          <span class="block font-black text-emerald-900 text-sm sm:text-base truncate">草原のプラットフォーマー</span>
+          <span class="block text-[11px] font-bold text-emerald-600">OFFICIAL SITE</span>
+        </div>
+      </a>
+
+      <!-- ナビリンク (PC/Tablet) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-extrabold text-emerald-800">
+        <a href="#records" class="hover:text-amber-600 transition-colors">リアルタイム記録</a>
+        <a href="#features" class="hover:text-amber-600 transition-colors">ゲームの特徴</a>
+        <a href="#controls" class="hover:text-amber-600 transition-colors">あそびかた</a>
+      </nav>
+
+      <!-- ゲームを遊ぶボタン -->
+      <a href="https://tamago-001.github.io/sogen/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="shrink-0 inline-flex items-center gap-1.5 bg-gradient-to-b from-amber-400 to-orange-500 hover:brightness-105 text-white font-black text-xs sm:text-sm px-4 py-2 rounded-full border-2 border-amber-100 shadow-md active:translate-y-0.5 transition">
+        <span>ゲームを遊ぶ</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ========== HERO SECTION ========== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#49b2ec] via-[#8fd4ff] to-[#dff6ff] pt-12 sm:pt-16 pb-24 sm:pb-32">
+      <!-- 太陽と雲 (SVG背景デコレーション) -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <!-- 太陽 -->
+        <div class="absolute right-[8%] top-8 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-amber-100/90 shadow-[0_0_70px_rgba(255,235,130,0.85)]"></div>
+        <!-- 雲 -->
+        <svg class="absolute top-12 left-[6%] w-32 sm:w-44 text-white/90 animate-cloud-a" viewBox="0 0 180 70" fill="currentColor">
+          <circle cx="48" cy="44" r="24"/><circle cx="80" cy="28" r="28"/><circle cx="116" cy="36" r="24"/><rect x="44" y="42" width="76" height="26" rx="13"/>
+        </svg>
+        <svg class="absolute top-28 right-[18%] w-28 sm:w-40 text-white/80 animate-cloud-b" viewBox="0 0 180 70" fill="currentColor">
+          <circle cx="52" cy="46" r="20"/><circle cx="82" cy="32" r="24"/><circle cx="112" cy="42" r="20"/><rect x="48" y="44" width="68" height="22" rx="11"/>
+        </svg>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <!-- 左：テキスト＆CTA -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur px-4 py-1.5 rounded-full border-2 border-white shadow-sm text-emerald-800 text-xs sm:text-sm font-extrabold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>基本プレイ無料・ブラウザですぐ遊べる！</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white game-title-stroke tracking-wide leading-tight">
+            草原の<br class="sm:hidden">プラットフォーマー
+          </h1>
+
+          <p class="text-base sm:text-lg font-bold text-sky-950/90 bg-white/60 backdrop-blur-sm inline-block px-5 py-3 rounded-2xl border border-white/80 shadow-sm leading-relaxed max-w-xl">
+            朝の青空から夕焼けの丘まで駆け抜ける、爽快で王道な横スクロールアクション！<br>
+            コインを集めて、みんなのリアルタイム記録に挑戦しよう！
+          </p>
+
+          <!-- CTAボタングループ -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="https://tamago-001.github.io/sogen/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-b from-[#ffba3b] to-[#f58216] hover:brightness-105 text-white font-black text-lg sm:text-xl px-8 py-4 rounded-full border-[3px] border-amber-100 shadow-btn-orange btn-press transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+              <span>今すぐゲームを遊ぶ！</span>
+            </a>
+
+            <button type="button"
+                    data-open-record-modal
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-emerald-500 to-green-700 hover:brightness-105 text-white font-black text-base sm:text-lg px-7 py-4 rounded-full border-[3px] border-emerald-100 shadow-btn-green btn-press transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
+              </svg>
+              <span>記録を打つ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右：オリジナル草原イラスト (inline SVG) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-md rounded-3xl bg-white/30 backdrop-blur-sm border-4 border-white/80 shadow-card-pop p-3 sm:p-4 animate-float">
+            <svg viewBox="0 0 420 280" class="w-full h-auto rounded-2xl overflow-hidden bg-gradient-to-b from-[#56b4e9] to-[#c4edff]" role="img" aria-label="草原のプラットフォーマーのイラスト">
+              <!-- 遠い山と丘 -->
+              <path d="M-20 220 L80 120 L190 220 Z" fill="#7cb8a2"/>
+              <path d="M120 220 L250 96 L380 220 Z" fill="#68a892"/>
+              <circle cx="95" cy="250" r="130" fill="#64bd69"/>
+              <circle cx="330" cy="260" r="145" fill="#52af58"/>
+
+              <!-- 柵 -->
+              <g fill="#c29563">
+                <rect x="42" y="196" width="8" height="24" rx="2"/>
+                <rect x="68" y="196" width="8" height="24" rx="2"/>
+                <rect x="38" y="201" width="42" height="5" rx="2"/>
+                <rect x="38" y="210" width="42" height="5" rx="2"/>
+              </g>
+
+              <!-- 木 -->
+              <rect x="310" y="168" width="16" height="52" fill="#795548"/>
+              <circle cx="318" cy="156" r="28" fill="#388e3c"/>
+              <circle cx="298" cy="168" r="20" fill="#388e3c"/>
+              <circle cx="338" cy="168" r="20" fill="#388e3c"/>
+              <circle cx="312" cy="148" r="14" fill="#66bb6a"/>
+
+              <!-- ？ブロック -->
+              <rect x="192" y="114" width="38" height="38" rx="7" fill="#ffca28" stroke="#d68500" stroke-width="3"/>
+              <text x="211" y="142" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff" font-family="M PLUS Rounded 1c, sans-serif">?</text>
+
+              <!-- コイン -->
+              <g transform="translate(152 104)">
+                <ellipse cx="0" cy="0" rx="10" ry="11" fill="#ffca28" stroke="#d68500" stroke-width="2.5"/>
+                <rect x="-2" y="-5" width="4" height="10" rx="1" fill="#fff8c4"/>
+              </g>
+              <g transform="translate(264 114)">
+                <ellipse cx="0" cy="0" rx="10" ry="11" fill="#ffca28" stroke="#d68500" stroke-width="2.5"/>
+                <rect x="-2" y="-5" width="4" height="10" rx="1" fill="#fff8c4"/>
+              </g>
+
+              <!-- ゴールフラッグ (遠くの草原) -->
+              <rect x="368" y="106" width="7" height="114" rx="3" fill="#ffd54f"/>
+              <circle cx="371.5" cy="106" r="7" fill="#fff176"/>
+              <path d="M375 110 L408 122 L375 135 Z" fill="#ff3d00"/>
+
+              <!-- スライム -->
+              <g transform="translate(268 220)">
+                <path d="M-16 0 A16 14 0 0 1 16 0 Z" fill="#26c6da"/>
+                <circle cx="-5" cy="-7" r="3" fill="#fff"/><circle cx="5" cy="-7" r="3" fill="#fff"/>
+                <circle cx="-5" cy="-7" r="1.4" fill="#222"/><circle cx="5" cy="-7" r="1.4" fill="#222"/>
+              </g>
+
+              <!-- 主人公 (ジャンプ中) -->
+              <g transform="translate(116 184) rotate(-8)">
+                <!-- マフラー -->
+                <path d="M-6 -18 Q-24 -18 -34 -10 L-29 -2 Q-18 -10 -4 -11 Z" fill="#ff3d00"/>
+                <!-- 脚 -->
+                <rect x="-10" y="-8" width="8" height="12" rx="3" fill="#4e342e" transform="rotate(20 -6 -2)"/>
+                <rect x="3" y="-6" width="8" height="12" rx="3" fill="#4e342e" transform="rotate(-18 7 0)"/>
+                <!-- 体 -->
+                <rect x="-12" y="-26" width="24" height="20" rx="7" fill="#43a047"/>
+                <!-- 頭 -->
+                <circle cx="0" cy="-34" r="13.5" fill="#ffe0b2"/>
+                <!-- 葉っぱの帽子 -->
+                <ellipse cx="0" cy="-43" rx="15" ry="7" fill="#66bb6a"/>
+                <ellipse cx="-7" cy="-48" rx="7" ry="3.5" transform="rotate(-28 -7 -48)" fill="#2e7d32"/>
+                <!-- 目とほっぺ -->
+                <ellipse cx="6" cy="-34" rx="2.5" ry="3.4" fill="#212121"/>
+                <circle cx="6.8" cy="-35.3" r="1" fill="#fff"/>
+                <circle cx="9.5" cy="-29.5" r="2.8" fill="rgba(255,112,67,0.45)"/>
+              </g>
+
+              <!-- 地面 (シームレスな草原) -->
+              <rect x="0" y="220" width="420" height="60" fill="#9c6b43"/>
+              <rect x="0" y="246" width="420" height="34" fill="#855835"/>
+              <rect x="0" y="220" width="420" height="14" fill="#55b848"/>
+              <rect x="0" y="220" width="420" height="6" fill="#73d65e"/>
+              <rect x="0" y="232" width="420" height="3" fill="#3f9634"/>
+              <!-- お花 -->
+              <circle cx="56" cy="216" r="4" fill="#fff"/><circle cx="56" cy="216" r="1.5" fill="#ffb300"/>
+              <circle cx="176" cy="216" r="4" fill="#ff80ab"/><circle cx="176" cy="216" r="1.5" fill="#ffb300"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下部の波・草原ボーダー -->
+      <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" class="w-full h-12 sm:h-16" preserveAspectRatio="none">
+          <path d="M0,40 C240,88 480,0 720,42 C960,84 1200,8 1440,42 L1440,80 L0,80 Z" fill="#55b848"/>
+          <path d="M0,56 C240,94 480,18 720,56 C960,94 1200,26 1440,56 L1440,80 L0,80 Z" fill="#f4fbf3"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== REAL-TIME WORLD RECORDS SECTION ========== -->
+    <section id="records" class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      <!-- セクション見出し -->
+      <div class="text-center space-y-3 mb-10">
+        <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 border border-emerald-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-sm">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+          </span>
+          <span id="live-status-text">LIVE リアルタイム更新中</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-black text-emerald-950 tracking-tight">
+          みんなの公式リアルタイム記録
+        </h2>
+        <p class="text-sm sm:text-base font-bold text-emerald-700">
+          全プレイヤーが更新した最新の最速タイムとコイン最高記録をここに掲載しています！
+        </p>
+      </div>
+
+      <!-- 正直な心で掲載してください 注意書きバナー -->
+      <div class="mb-8 rounded-3xl bg-amber-50 border-2 border-amber-300 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
+        <span class="w-11 h-11 rounded-2xl bg-amber-400 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <div>
+          <p class="font-black text-amber-900 text-base sm:text-lg">正直な心で掲載してください。</p>
+          <p class="font-bold text-amber-800/90 text-xs sm:text-sm">
+            掲載する記録はご自身で実際に達成したスコアのみを入力してください。みんなの誠実な記録で楽しく競い合いましょう！
+          </p>
+        </div>
+      </div>
+
+      <!-- 世界記録 2大カード -->
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8 mb-8">
+        <!-- 最速タイムカード -->
+        <div class="relative overflow-hidden rounded-3xl bg-white border-[3px] border-sky-200 shadow-card-pop p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-sky-100/70 pointer-events-none"></div>
+          <div class="relative flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center shadow-md">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/>
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Fastest Time</p>
+                <h3 class="text-xl font-black text-slate-900">最速タイム</h3>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-black">👑 TOP 1</span>
+          </div>
+
+          <div class="relative py-3 text-center rounded-2xl bg-gradient-to-b from-sky-50 to-blue-50/70 border-2 border-sky-100">
+            <p id="best-time-value" class="text-4xl sm:text-5xl font-black text-blue-700 tracking-tight">1分23秒</p>
+            <p class="mt-2 text-sm font-extrabold text-slate-600">
+              達成者：<span id="best-time-holder" class="text-blue-900">初期公式記録</span>
+            </p>
+          </div>
+          <p id="best-time-meta" class="text-xs font-bold text-slate-500 text-right">初期設定記録：1分23秒</p>
+        </div>
+
+        <!-- コイン最高記録カード -->
+        <div class="relative overflow-hidden rounded-3xl bg-white border-[3px] border-amber-200 shadow-card-pop p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-amber-100/80 pointer-events-none"></div>
+          <div class="relative flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 text-white flex items-center justify-center shadow-md">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8"/><path d="M12 8v8"/><path d="M9.5 10h5"/><path d="M9.5 14h5"/>
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Best Coins</p>
+                <h3 class="text-xl font-black text-slate-900">コイン最高記録</h3>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">🪙 TOP 1</span>
+          </div>
+
+          <div class="relative py-3 text-center rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50/70 border-2 border-amber-100">
+            <p id="best-coins-value" class="text-4xl sm:text-5xl font-black text-amber-600 tracking-tight">125枚</p>
+            <p class="mt-2 text-sm font-extrabold text-slate-600">
+              達成者：<span id="best-coins-holder" class="text-amber-900">初期公式記録</span>
+            </p>
+          </div>
+          <p id="best-coins-meta" class="text-xs font-bold text-slate-500 text-right">初期設定記録：125枚</p>
+        </div>
+      </div>
+
+      <!-- 記録を打つボタン（メインCTA） -->
+      <div class="text-center mb-12">
+        <button type="button"
+                data-open-record-modal
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-b from-[#ffba3b] to-[#f58216] hover:brightness-105 text-white font-black text-lg sm:text-xl px-10 py-4 rounded-full border-[3px] border-amber-100 shadow-btn-orange btn-press transition">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+          <span>記録を打つ（登録・更新）</span>
+        </button>
+        <p class="mt-3 text-xs sm:text-sm font-bold text-emerald-800/80">
+          ※「更新する」ボタンを押すと、正直な申告に関する利用規約が表示されます。
+        </p>
+      </div>
+
+      <!-- ランキング・更新ログボード -->
+      <div class="rounded-3xl bg-white border-2 border-emerald-200 shadow-card-soft overflow-hidden">
+        <div class="p-4 sm:p-6 bg-emerald-50/80 border-b-2 border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h3 class="text-lg sm:text-xl font-black text-emerald-950 flex items-center gap-2">
+            <span>🏆</span>
+            <span>ランキング＆最新登録ログ</span>
+          </h3>
+          <!-- タブ -->
+          <div class="inline-flex rounded-full bg-white p-1 border border-emerald-200 shadow-inner self-start sm:self-auto">
+            <button type="button" data-tab="time" class="tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-emerald-600 text-white transition">
+              タイム順
+            </button>
+            <button type="button" data-tab="coins" class="tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-black text-emerald-800 hover:bg-emerald-50 transition">
+              コイン順
+            </button>
+            <button type="button" data-tab="recent" class="tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-black text-emerald-800 hover:bg-emerald-50 transition">
+              新着順
+            </button>
+          </div>
+        </div>
+
+        <div id="leaderboard-list" class="divide-y divide-emerald-100">
+          <!-- JSでリアルタイム描画 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURES SECTION ========== -->
+    <section id="features" class="py-14 sm:py-20 bg-gradient-to-b from-[#e8f8e5] to-[#f4fbf3] border-y-2 border-emerald-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center space-y-2 mb-12">
+          <span class="text-xs sm:text-sm font-black text-emerald-600 tracking-widest uppercase">Game Features</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-emerald-950">ゲームの特徴</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- 特徴1 -->
+          <article class="rounded-3xl bg-white border-2 border-emerald-100 shadow-card-soft p-6 sm:p-7 space-y-4 hover:-translate-y-1 transition-transform">
+            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-black text-emerald-950">移り変わる長い草原ステージ</h3>
+            <p class="text-sm font-bold text-slate-600 leading-relaxed">
+              朝の光から昼の青空、午後、そして夕焼けのゴールへ！全5エリアの広大なステージをじっくり楽しめます。
+            </p>
+          </article>
+
+          <!-- 特徴2 -->
+          <article class="rounded-3xl bg-white border-2 border-emerald-100 shadow-card-soft p-6 sm:p-7 space-y-4 hover:-translate-y-1 transition-transform">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9 10h6"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-black text-emerald-950">コイン集めと楽しいギミック</h3>
+            <p class="text-sm font-bold text-slate-600 leading-relaxed">
+              ？ブロックや動く足場、ぴょんと弾むキノコバネ、スライムやカブトムシが登場。たくさんコインを集めよう！
+            </p>
+          </article>
+
+          <!-- 特徴3 -->
+          <article class="rounded-3xl bg-white border-2 border-emerald-100 shadow-card-soft p-6 sm:p-7 space-y-4 hover:-translate-y-1 transition-transform">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-black text-emerald-950">PCでもスマホでも快適操作</h3>
+            <p class="text-sm font-bold text-slate-600 leading-relaxed">
+              インストール不要でブラウザからすぐスタート。キーボードにもタッチ操作にもしっかり対応しています。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTROLS & PLAY CALLOUT ========== -->
+    <section id="controls" class="py-14 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div class="rounded-[2rem] bg-white border-[3px] border-emerald-200 shadow-card-pop p-6 sm:p-10 text-center space-y-8">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-black text-emerald-950">あそびかた</h2>
+          <p class="text-sm sm:text-base font-bold text-slate-600">シンプルな操作で、だれでも気軽にゴールを目指せます！</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 sm:gap-6 text-left">
+          <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-100 p-5 space-y-3">
+            <p class="text-sm font-black text-emerald-800">💻 パソコンでの操作</p>
+            <div class="flex items-center justify-between text-sm font-bold text-slate-700">
+              <span>左右に移動</span>
+              <span class="px-3 py-1 rounded-xl bg-white border border-emerald-200 font-black text-emerald-900">← → / A D</span>
+            </div>
+            <div class="flex items-center justify-between text-sm font-bold text-slate-700">
+              <span>ジャンプ</span>
+              <span class="px-3 py-1 rounded-xl bg-white border border-emerald-200 font-black text-emerald-900">↑ / W / Space</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-100 p-5 space-y-3">
+            <p class="text-sm font-black text-sky-800">📱 スマホ・タブレットでの操作</p>
+            <div class="flex items-center justify-between text-sm font-bold text-slate-700">
+              <span>左右に移動</span>
+              <span class="px-3 py-1 rounded-xl bg-white border border-sky-200 font-black text-sky-900">画面左下の矢印</span>
+            </div>
+            <div class="flex items-center justify-between text-sm font-bold text-slate-700">
+              <span>ジャンプ</span>
+              <span class="px-3 py-1 rounded-xl bg-white border border-sky-200 font-black text-sky-900">画面右下のボタン</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://tamago-001.github.io/sogen/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-b from-[#ffba3b] to-[#f58216] hover:brightness-105 text-white font-black text-lg px-9 py-4 rounded-full border-[3px] border-amber-100 shadow-btn-orange btn-press transition">
+            <span>草原のプラットフォーマーを遊ぶ</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-emerald-950 text-emerald-100 py-10 px-4 sm:px-6 mt-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="space-y-1">
+        <p class="font-black text-white text-lg">草原のプラットフォーマー 公式サイト</p>
+        <p class="text-xs font-bold text-emerald-300/80">© 2026 草原のプラットフォーマー ・ 正直な心で楽しもう</p>
+        <p id="user-id-display" class="text-[11px] font-medium text-emerald-400/75 break-all"></p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="btn-view-terms" class="text-xs font-bold text-emerald-200 hover:text-white underline underline-offset-4 px-2 py-1">
+          利用規約を見る
+        </button>
+        <a href="https://tamago-001.github.io/sogen/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-black px-5 py-2.5 rounded-full transition">
+          <span>ゲーム本編へ飛ぶ</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== MODAL 1: 記録を打つ（入力フォーム） ========== -->
+  <div id="record-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="record-modal-title">
+    <div class="w-full max-w-lg rounded-3xl bg-white border-[4px] border-amber-400 shadow-2xl overflow-hidden animate-modal-pop max-h-[92vh] overflow-y-auto">
+      <div class="bg-gradient-to-r from-emerald-500 to-green-600 px-6 py-4 flex items-center justify-between">
+        <h3 id="record-modal-title" class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+          <span>📝</span>
+          <span>記録を打つ</span>
+        </h3>
+        <button type="button" id="btn-close-record" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center transition" aria-label="閉じる">✕</button>
+      </div>
+
+      <form id="record-form" class="p-5 sm:p-6 space-y-5" novalidate>
+        <!-- 注意書き -->
+        <div class="rounded-2xl bg-amber-50 border-2 border-amber-300 px-4 py-3 text-amber-900 text-xs sm:text-sm font-extrabold leading-relaxed">
+          🌟 <strong>正直な心で掲載してください。</strong><br>
+          タイムのみ・コインのみ・両方まとめてのどれでも登録できます。
+        </div>
+
+        <!-- プレイヤー名 -->
+        <div class="space-y-1.5">
+          <label for="input-name" class="block text-sm font-black text-emerald-950">
+            プレイヤー名 <span class="text-xs font-bold text-slate-500">（16文字まで／空欄OK）</span>
+          </label>
+          <input id="input-name" type="text" maxlength="16" placeholder="例：草原のランナー"
+                 class="w-full rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-100 px-4 py-3 font-bold text-slate-900 placeholder:text-slate-400 transition">
+        </div>
+
+        <!-- クリアタイム -->
+        <div class="rounded-2xl bg-sky-50/70 border-2 border-sky-100 p-4 space-y-2.5">
+          <p class="text-sm font-black text-sky-900 flex items-center gap-1.5">
+            <span>⏱</span>
+            <span>クリアタイム</span>
+            <span class="text-xs font-bold text-sky-700/80">（任意）</span>
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="input-min" class="block text-xs font-extrabold text-sky-800 mb-1">分</label>
+              <input id="input-min" type="number" min="0" max="99" step="1" inputmode="numeric" placeholder="例：1"
+                     class="w-full rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-100 px-3 py-2.5 font-black text-slate-900 bg-white">
+            </div>
+            <div>
+              <label for="input-sec" class="block text-xs font-extrabold text-sky-800 mb-1">秒（0〜59）</label>
+              <input id="input-sec" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="例：20"
+                     class="w-full rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-100 px-3 py-2.5 font-black text-slate-900 bg-white">
+            </div>
+          </div>
+        </div>
+
+        <!-- コイン枚数 -->
+        <div class="rounded-2xl bg-amber-50/70 border-2 border-amber-100 p-4 space-y-2">
+          <label for="input-coins" class="block text-sm font-black text-amber-900 flex items-center gap-1.5">
+            <span>🪙</span>
+            <span>獲得コイン枚数</span>
+            <span class="text-xs font-bold text-amber-700/80">（任意）</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <input id="input-coins" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="例：130"
+                   class="flex-1 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none focus:ring-4 focus:ring-amber-100 px-3 py-2.5 font-black text-slate-900 bg-white">
+            <span class="font-black text-amber-800">枚</span>
+          </div>
+        </div>
+
+        <!-- バリデーションエラー表示 -->
+        <p id="form-error" class="hidden rounded-xl bg-red-50 border-2 border-red-200 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-red-700"></p>
+
+        <!-- ボタン -->
+        <div class="flex flex-col-reverse sm:flex-row gap-3 pt-1">
+          <button type="button" id="btn-cancel-record"
+                  class="flex-1 rounded-full border-2 border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-3 px-5 transition">
+            キャンセル
+          </button>
+          <button type="submit" id="btn-trigger-update"
+                  class="flex-1 rounded-full border-[3px] border-amber-100 bg-gradient-to-b from-[#ffba3b] to-[#f58216] hover:brightness-105 text-white font-black py-3 px-6 shadow-md active:translate-y-0.5 transition">
+            更新する
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL 2: 利用規約（更新を押したときに表示） ========== -->
+  <div id="terms-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="w-full max-w-lg rounded-3xl bg-white border-[4px] border-emerald-500 shadow-2xl overflow-hidden animate-modal-pop max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 flex items-center justify-between shrink-0">
+        <h3 id="terms-modal-title" class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+          <span>📜</span>
+          <span>利用規約（正直なお約束）</span>
+        </h3>
+        <button type="button" id="btn-close-terms" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center transition" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
+        <!-- 送信内容の確認（記録更新フロー時のみ表示） -->
+        <div id="terms-preview-box" class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 space-y-1.5 text-sm">
+          <p class="font-black text-sky-900">更新する記録の確認</p>
+          <p class="font-bold text-slate-700">プレイヤー名：<span id="preview-name" class="text-slate-950 font-black"></span></p>
+          <p class="font-bold text-slate-700">クリアタイム：<span id="preview-time" class="text-blue-700 font-black"></span></p>
+          <p class="font-bold text-slate-700">獲得コイン数：<span id="preview-coins" class="text-amber-600 font-black"></span></p>
+        </div>
+
+        <!-- 規約本文 -->
+        <div class="rounded-2xl bg-emerald-50/70 border-2 border-emerald-100 p-4 space-y-3 text-xs sm:text-sm font-bold text-slate-700 leading-relaxed max-h-60 overflow-y-auto">
+          <div>
+            <p class="font-black text-emerald-900">第1条（とにかく正直に！）</p>
+            <p>このサイトに掲載する最速タイムおよびコイン最高記録は、必ずあなた自身が実際にプレイして達成した<strong>正直な記録</strong>のみを入力してください。</p>
+          </div>
+          <div>
+            <p class="font-black text-emerald-900">第2条（ウソ・不正の禁止）</p>
+            <p>嘘の数字を入れること、データの改造、バグの悪用、他人になりすまして投稿することはかたく禁止します。</p>
+          </div>
+          <div>
+            <p class="font-black text-emerald-900">第3条（みんなでリアルタイム共有）</p>
+            <p>登録された記録はみんなにリアルタイムで表示されます。お互いの正直なチャレンジを称え合い、気持ちよくランキングを楽しみましょう。</p>
+          </div>
+          <div>
+            <p class="font-black text-emerald-900">第4条（やさしいプレイヤー名）</p>
+            <p>他の人が見て不快になる言葉や個人情報の入力はお控えください。</p>
+          </div>
+          <div>
+            <p class="font-black text-emerald-900">第5条（記録の整理について）</p>
+            <p>明らかに正直ではない記録や規約違反の投稿は、事前の連絡なく削除・対象外となる場合があります。</p>
+          </div>
+        </div>
+
+        <!-- 同意チェック（記録更新フロー時のみ表示） -->
+        <label id="terms-agree-wrap" class="flex items-start gap-3 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 cursor-pointer hover:bg-amber-100/70 transition">
+          <input id="terms-agree-checkbox" type="checkbox" class="mt-0.5 w-5 h-5 accent-emerald-600 rounded shrink-0 cursor-pointer">
+          <span class="text-xs sm:text-sm font-black text-amber-950 leading-snug">
+            上記の利用規約を読み、ウソ偽りのない正直な心で記録を入力したことを誓います。
+          </span>
+        </label>
+
+        <!-- アクションボタン -->
+        <div id="terms-submit-actions" class="flex flex-col-reverse sm:flex-row gap-3 pt-1">
+          <button type="button" id="btn-back-to-form"
+                  class="flex-1 rounded-full border-2 border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-3 px-5 transition">
+            戻って直す
+          </button>
+          <button type="button" id="btn-agree-and-submit" disabled
+                  class="flex-1 rounded-full border-[3px] border-emerald-100 bg-gradient-to-b from-emerald-500 to-green-700 disabled:from-slate-300 disabled:to-slate-400 disabled:border-slate-200 disabled:cursor-not-allowed hover:brightness-105 text-white font-black py-3 px-6 shadow-md transition">
+            同意して更新する
+          </button>
+        </div>
+
+        <!-- 閲覧のみモード用ボタン -->
+        <div id="terms-readonly-actions" class="hidden pt-1">
+          <button type="button" id="btn-close-terms-readonly"
+                  class="w-full rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-6 transition">
+            閉じる
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] px-6 py-3 rounded-full bg-emerald-950/95 text-white border-2 border-amber-400 shadow-2xl font-extrabold text-sm text-center max-w-[92vw] opacity-0 pointer-events-none translate-y-4 transition-all duration-300"></div>
+
+  <!-- ========== APPLICATION LOGIC & REAL-TIME SYNC ========== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* -------------------------------------------------------
+       1. 初期記録（125枚の1分23秒）と基本状態
+    ------------------------------------------------------- */
+    const INITIAL_RECORD = {
+      id: "official-initial-record",
+      playerName: "初期公式記録",
+      timeSeconds: 83,   // 1分23秒
+      coins: 125,        // 125枚
+      isOfficial: true,
+      createdAtMs: 0
+    };
+
+    const state = {
+      records: [],           // 共有データベースから届いた記録配列
+      activeTab: "time",     // 'time' | 'coins' | 'recent'
+      pendingSubmission: null,
+      isSubmitting: false,
+      termsReadOnly: false,
+      lastBestTime: INITIAL_RECORD.timeSeconds,
+      lastBestCoins: INITIAL_RECORD.coins,
+      db: null,
+      user: null,
+      appId: typeof __app_id !== "undefined" ? __app_id : "sogen-platformer-site",
+      cloudActive: false
+    };
+
+    /* -------------------------------------------------------
+       2. DOM要素の参照
+    ------------------------------------------------------- */
+    const elLiveStatus = document.getElementById("live-status-text");
+    const elBestTimeVal = document.getElementById("best-time-value");
+    const elBestTimeHolder = document.getElementById("best-time-holder");
+    const elBestTimeMeta = document.getElementById("best-time-meta");
+    const elBestCoinsVal = document.getElementById("best-coins-value");
+    const elBestCoinsHolder = document.getElementById("best-coins-holder");
+    const elBestCoinsMeta = document.getElementById("best-coins-meta");
+    const elLeaderboard = document.getElementById("leaderboard-list");
+    const elUserIdDisplay = document.getElementById("user-id-display");
+    const elToast = document.getElementById("toast");
+
+    // Record Modal
+    const recordModal = document.getElementById("record-modal");
+    const recordForm = document.getElementById("record-form");
+    const inputName = document.getElementById("input-name");
+    const inputMin = document.getElementById("input-min");
+    const inputSec = document.getElementById("input-sec");
+    const inputCoins = document.getElementById("input-coins");
+    const formError = document.getElementById("form-error");
+
+    // Terms Modal
+    const termsModal = document.getElementById("terms-modal");
+    const termsPreviewBox = document.getElementById("terms-preview-box");
+    const previewName = document.getElementById("preview-name");
+    const previewTime = document.getElementById("preview-time");
+    const previewCoins = document.getElementById("preview-coins");
+    const termsAgreeWrap = document.getElementById("terms-agree-wrap");
+    const termsAgreeCheckbox = document.getElementById("terms-agree-checkbox");
+    const termsSubmitActions = document.getElementById("terms-submit-actions");
+    const termsReadonlyActions = document.getElementById("terms-readonly-actions");
+    const btnAgreeAndSubmit = document.getElementById("btn-agree-and-submit");
+
+    /* -------------------------------------------------------
+       3. ヘルパー関数
+    ------------------------------------------------------- */
+    function formatSeconds(totalSec) {
+      if (typeof totalSec !== "number" || !Number.isFinite(totalSec) || totalSec <= 0) {
+        return "—";
+      }
+      const m = Math.floor(totalSec / 60);
+      const s = Math.floor(totalSec % 60);
+      if (m > 0) {
+        return `${m}分${s}秒`;
+      }
+      return `${s}秒`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      elToast.textContent = msg;
+      elToast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] px-6 py-3 rounded-full shadow-2xl font-extrabold text-sm text-center max-w-[92vw] transition-all duration-300 border-2 ${
+        isError
+          ? "bg-red-700 text-white border-red-200"
+          : "bg-emerald-950/95 text-white border-amber-400"
+      }`;
+      elToast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        elToast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+      }, 3600);
+    }
+
+    function launchConfetti() {
+      const colors = ["#ff5252", "#ffd740", "#40c4ff", "#69f0ae", "#ff80ab", "#ffffff"];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.4}s`;
+        piece.style.animationDuration = `${1.9 + Math.random() * 1.1}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3400);
+      }
+    }
+
+    function formatDateTime(ms) {
+      if (!ms || ms <= 0) return "初期設定";
+      const d = new Date(ms);
+      const mon = d.getMonth() + 1;
+      const day = d.getDate();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${mon}/${day} ${hh}:${mm}`;
+    }
+
+    /* -------------------------------------------------------
+       4. ランキング計算＆描画（安全なDOM生成を使用）
+    ------------------------------------------------------- */
+    function getAllRecords() {
+      return [INITIAL_RECORD, ...state.records];
+    }
+
+    function renderRecords(checkNewRecord = false) {
+      const all = getAllRecords();
+
+      // 最速タイムを計算（timeSeconds > 0 のみ対象）
+      const timeCandidates = all
+        .filter((r) => typeof r.timeSeconds === "number" && r.timeSeconds > 0)
+        .sort((a, b) => {
+          if (a.timeSeconds !== b.timeSeconds) return a.timeSeconds - b.timeSeconds;
+          return (a.createdAtMs || 0) - (b.createdAtMs || 0);
+        });
+
+      const bestTime = timeCandidates[0] || INITIAL_RECORD;
+      elBestTimeVal.textContent = formatSeconds(bestTime.timeSeconds);
+      elBestTimeHolder.textContent = bestTime.playerName;
+      elBestTimeMeta.textContent = bestTime.isOfficial
+        ? "初期設定記録：1分23秒"
+        : `更新日時：${formatDateTime(bestTime.createdAtMs)}`;
+
+      // コイン最高記録を計算（coins >= 0 のみ対象）
+      const coinCandidates = all
+        .filter((r) => typeof r.coins === "number" && r.coins >= 0)
+        .sort((a, b) => {
+          if (b.coins !== a.coins) return b.coins - a.coins;
+          return (a.createdAtMs || 0) - (b.createdAtMs || 0);
+        });
+
+      const bestCoins = coinCandidates[0] || INITIAL_RECORD;
+      elBestCoinsVal.textContent = `${bestCoins.coins}枚`;
+      elBestCoinsHolder.textContent = bestCoins.playerName;
+      elBestCoinsMeta.textContent = bestCoins.isOfficial
+        ? "初期設定記録：125枚"
+        : `更新日時：${formatDateTime(bestCoins.createdAtMs)}`;
+
+      // 自己・世界記録更新時の演出
+      if (checkNewRecord) {
+        if (bestTime.timeSeconds < state.lastBestTime || bestCoins.coins > state.lastBestCoins) {
+          launchConfetti();
+        }
+      }
+      state.lastBestTime = bestTime.timeSeconds;
+      state.lastBestCoins = bestCoins.coins;
+
+      // ランキングリスト描画
+      renderLeaderboard(timeCandidates, coinCandidates, all);
+    }
+
+    function renderLeaderboard(timeCandidates, coinCandidates, all) {
+      elLeaderboard.innerHTML = "";
+      let list = [];
+      if (state.activeTab === "time") {
+        list = timeCandidates.slice(0, 20);
+      } else if (state.activeTab === "coins") {
+        list = coinCandidates.slice(0, 20);
+      } else {
+        list = [...all].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0)).slice(0, 20);
+      }
+
+      if (list.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "p-8 text-center font-bold text-slate-500 text-sm";
+        empty.textContent = "まだ記録がありません。最初の記録を打ってみましょう！";
+        elLeaderboard.appendChild(empty);
+        return;
+      }
+
+      list.forEach((rec, idx) => {
+        const row = document.createElement("div");
+        row.className = "px-4 sm:px-6 py-4 flex items-center justify-between gap-3 hover:bg-emerald-50/50 transition-colors";
+
+        const left = document.createElement("div");
+        left.className = "flex items-center gap-3 min-w-0";
+
+        const badge = document.createElement("span");
+        let badgeStyle = "bg-emerald-100 text-emerald-800";
+        let badgeText = `${idx + 1}`;
+        if (state.activeTab !== "recent") {
+          if (idx === 0) { badgeStyle = "bg-amber-400 text-white shadow-sm"; badgeText = "👑"; }
+          else if (idx === 1) { badgeStyle = "bg-slate-300 text-slate-800"; badgeText = "2"; }
+          else if (idx === 2) { badgeStyle = "bg-orange-300 text-orange-950"; badgeText = "3"; }
+        } else {
+          badgeStyle = rec.isOfficial ? "bg-emerald-100 text-emerald-700" : "bg-sky-100 text-sky-700";
+          badgeText = rec.isOfficial ? "★" : "NEW";
+        }
+        badge.className = `w-9 h-9 rounded-full shrink-0 flex items-center justify-center font-black text-xs ${badgeStyle}`;
+        badge.textContent = badgeText;
+
+        const info = document.createElement("div");
+        info.className = "min-w-0";
+
+        const nameEl = document.createElement("p");
+        nameEl.className = "font-black text-slate-900 text-sm sm:text-base truncate";
+        nameEl.textContent = rec.playerName;
+
+        const subEl = document.createElement("p");
+        subEl.className = "text-[11px] sm:text-xs font-bold text-slate-500";
+        subEl.textContent = rec.isOfficial ? "初期公式記録（基準）" : formatDateTime(rec.createdAtMs);
+
+        info.appendChild(nameEl);
+        info.appendChild(subEl);
+        left.appendChild(badge);
+        left.appendChild(info);
+
+        const right = document.createElement("div");
+        right.className = "flex flex-wrap items-center justify-end gap-2 shrink-0";
+
+        if (typeof rec.timeSeconds === "number" && rec.timeSeconds > 0) {
+          const timePill = document.createElement("span");
+          timePill.className = "px-3 py-1 rounded-full bg-sky-100 text-blue-800 font-black text-xs sm:text-sm";
+          timePill.textContent = `⏱ ${formatSeconds(rec.timeSeconds)}`;
+          right.appendChild(timePill);
+        }
+
+        if (typeof rec.coins === "number" && rec.coins >= 0) {
+          const coinPill = document.createElement("span");
+          coinPill.className = "px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-xs sm:text-sm";
+          coinPill.textContent = `🪙 ${rec.coins}枚`;
+          right.appendChild(coinPill);
+        }
+
+        row.appendChild(left);
+        row.appendChild(right);
+        elLeaderboard.appendChild(row);
+      });
+    }
+
+    /* -------------------------------------------------------
+       5. 共有データ接続（認証 → リアルタイム購読）
+    ------------------------------------------------------- */
+    async function initRealtimeSync() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          // スタンドアロン表示用の安全なインメモリ動作
+          elLiveStatus.textContent = "LIVE 表示中（初期記録ロード済み）";
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        // Rule 3: 必ず先に認証を完了させる
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          state.user = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          state.user = cred.user;
+        }
+
+        if (!state.user) return;
+        state.cloudActive = true;
+        elUserIdDisplay.textContent = `ID: ${state.user.uid}`;
+        elLiveStatus.textContent = "LIVE リアルタイム更新中";
+
+        // Rule 1 & Rule 2: 厳格なパス・単純なcollection()購読
+        const recordsCol = collection(db, "artifacts", state.appId, "public", "data", "sogen_records");
+        onSnapshot(
+          recordsCol,
+          (snapshot) => {
+            const items = [];
+            snapshot.forEach((docSnap) => {
+              const d = docSnap.data() || {};
+              const ms = d.createdAt && typeof d.createdAt.toMillis === "function"
+                ? d.createdAt.toMillis()
+                : (typeof d.createdAtMs === "number" ? d.createdAtMs : Date.now());
+              items.push({
+                id: docSnap.id,
+                playerName: typeof d.playerName === "string" && d.playerName.trim() ? d.playerName.trim().slice(0, 16) : "名無しの冒険者",
+                timeSeconds: typeof d.timeSeconds === "number" && d.timeSeconds > 0 ? d.timeSeconds : null,
+                coins: typeof d.coins === "number" && d.coins >= 0 ? d.coins : null,
+                isOfficial: false,
+                createdAtMs: ms
+              });
+            });
+            state.records = items;
+            renderRecords(true);
+          },
+          (error) => {
+            console.error("リアルタイム読み込みエラー:", error);
+            elLiveStatus.textContent = "LIVE 接続リトライ待機中";
+          }
+        );
+      } catch (err) {
+        console.error("初期化フォールバック:", err);
+        elLiveStatus.textContent = "LIVE プレビューモード動作中";
+      }
+    }
+
+    /* -------------------------------------------------------
+       6. モーダル制御（記録入力 → 利用規約 → リアルタイム更新）
+    ------------------------------------------------------- */
+    function openRecordModal() {
+      formError.classList.add("hidden");
+      recordModal.classList.remove("hidden");
+      recordModal.classList.add("flex");
+      setTimeout(() => inputName.focus(), 60);
+    }
+
+    function closeRecordModal() {
+      recordModal.classList.add("hidden");
+      recordModal.classList.remove("flex");
+    }
+
+    function openTermsModal(readOnly = false) {
+      state.termsReadOnly = readOnly;
+      termsAgreeCheckbox.checked = false;
+      btnAgreeAndSubmit.disabled = true;
+
+      if (readOnly) {
+        termsPreviewBox.classList.add("hidden");
+        termsAgreeWrap.classList.add("hidden");
+        termsSubmitActions.classList.add("hidden");
+        termsReadonlyActions.classList.remove("hidden");
+      } else {
+        const sub = state.pendingSubmission;
+        previewName.textContent = sub.playerName;
+        previewTime.textContent = sub.timeSeconds !== null ? formatSeconds(sub.timeSeconds) : "更新しない";
+        previewCoins.textContent = sub.coins !== null ? `${sub.coins}枚` : "更新しない";
+
+        termsPreviewBox.classList.remove("hidden");
+        termsAgreeWrap.classList.remove("hidden");
+        termsSubmitActions.classList.remove("hidden");
+        termsReadonlyActions.classList.add("hidden");
+      }
+
+      termsModal.classList.remove("hidden");
+      termsModal.classList.add("flex");
+    }
+
+    function closeTermsModal() {
+      termsModal.classList.add("hidden");
+      termsModal.classList.remove("flex");
+    }
+
+    // 「記録を打つ」ボタン群
+    document.querySelectorAll("[data-open-record-modal]").forEach((btn) => {
+      btn.addEventListener("click", openRecordModal);
+    });
+
+    document.getElementById("btn-close-record").addEventListener("click", closeRecordModal);
+    document.getElementById("btn-cancel-record").addEventListener("click", closeRecordModal);
+    document.getElementById("btn-view-terms").addEventListener("click", () => openTermsModal(true));
+    document.getElementById("btn-close-terms").addEventListener("click", closeTermsModal);
+    document.getElementById("btn-close-terms-readonly").addEventListener("click", closeTermsModal);
+    document.getElementById("btn-back-to-form").addEventListener("click", closeTermsModal);
+
+    // モーダル外クリックで閉じる
+    recordModal.addEventListener("click", (e) => {
+      if (e.target === recordModal) closeRecordModal();
+    });
+    termsModal.addEventListener("click", (e) => {
+      if (e.target === termsModal) closeTermsModal();
+    });
+
+    // 同意チェック連動
+    termsAgreeCheckbox.addEventListener("change", () => {
+      btnAgreeAndSubmit.disabled = !termsAgreeCheckbox.checked;
+    });
+
+    // フォームの「更新する」押下 → バリデーション後に必ず利用規約モーダルを開く
+    recordForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formError.classList.add("hidden");
+
+      const rawName = inputName.value.trim();
+      const playerName = rawName.length > 0 ? rawName.slice(0, 16) : "名無しの冒険者";
+
+      const minRaw = inputMin.value.trim();
+      const secRaw = inputSec.value.trim();
+      const coinsRaw = inputCoins.value.trim();
+
+      let timeSeconds = null;
+      if (minRaw !== "" || secRaw !== "") {
+        const m = minRaw === "" ? 0 : Number(minRaw);
+        const s = secRaw === "" ? 0 : Number(secRaw);
+        if (!Number.isInteger(m) || !Number.isInteger(s) || m < 0 || m > 99 || s < 0 || s > 59) {
+          formError.textContent = "クリアタイムは「分（0〜99）」「秒（0〜59）」の整数で入力してください。";
+          formError.classList.remove("hidden");
+          return;
+        }
+        const total = m * 60 + s;
+        if (total <= 0) {
+          formError.textContent = "クリアタイムは1秒以上で入力してください。";
+          formError.classList.remove("hidden");
+          return;
+        }
+        timeSeconds = total;
+      }
+
+      let coins = null;
+      if (coinsRaw !== "") {
+        const c = Number(coinsRaw);
+        if (!Number.isInteger(c) || c < 0 || c > 999) {
+          formError.textContent = "コイン枚数は0〜999の整数で正直に入力してください。";
+          formError.classList.remove("hidden");
+          return;
+        }
+        coins = c;
+      }
+
+      if (timeSeconds === null && coins === null) {
+        formError.textContent = "クリアタイムまたはコイン枚数のどちらか一方以上を入力してください。";
+        formError.classList.remove("hidden");
+        return;
+      }
+
+      state.pendingSubmission = { playerName, timeSeconds, coins };
+      openTermsModal(false);
+    });
+
+    // 利用規約に「同意して更新する」押下 → リアルタイム記録へ反映
+    btnAgreeAndSubmit.addEventListener("click", async () => {
+      if (state.isSubmitting || !state.pendingSubmission || !termsAgreeCheckbox.checked) return;
+      state.isSubmitting = true;
+      btnAgreeAndSubmit.disabled = true;
+      btnAgreeAndSubmit.textContent = "更新中...";
+
+      const payload = state.pendingSubmission;
+      try {
+        if (state.cloudActive && state.db && state.user) {
+          const recordsCol = collection(state.db, "artifacts", state.appId, "public", "data", "sogen_records");
+          await addDoc(recordsCol, {
+            playerName: payload.playerName,
+            timeSeconds: payload.timeSeconds,
+            coins: payload.coins,
+            userId: state.user.uid,
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp()
+          });
+        } else {
+          // 接続未構成のプレビュー環境用フォールバック
+          state.records.unshift({
+            id: `local-${Date.now()}`,
+            playerName: payload.playerName,
+            timeSeconds: payload.timeSeconds,
+            coins: payload.coins,
+            isOfficial: false,
+            createdAtMs: Date.now()
+          });
+          renderRecords(true);
+        }
+
+        // フォームをリセットしてモーダルを閉じる
+        recordForm.reset();
+        state.pendingSubmission = null;
+        closeTermsModal();
+        closeRecordModal();
+        showToast("正直な記録の更新ありがとうございます！みんなに共有されました！");
+      } catch (err) {
+        console.error("記録更新エラー:", err);
+        showToast("記録の送信に失敗しました。少し待ってから再度お試しください。", true);
+      } finally {
+        state.isSubmitting = false;
+        btnAgreeAndSubmit.textContent = "同意して更新する";
+        btnAgreeAndSubmit.disabled = !termsAgreeCheckbox.checked;
+      }
+    });
+
+    // ランキングタブ切り替え
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b === btn;
+          b.className = `tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-black transition ${
+            active
+              ? "bg-emerald-600 text-white"
+              : "text-emerald-800 hover:bg-emerald-50"
+          }`;
+        });
+        renderRecords(false);
+      });
+    });
+
+    // 初期描画＆リアルタイム接続開始
+    renderRecords(false);
+    initRealtimeSync();
+  </script>
+</body>
+</html>
